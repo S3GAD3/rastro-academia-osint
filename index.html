@@ -299,7 +299,7 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
     <div>
       <div class="kick">ACADEMIA DE CIBERINTELIGENCIA</div>
       <h1 style="margin-top:10px">Aprende a seguir <em>cada rastro</em></h1>
-      <p>Formación práctica en OSINT y fuentes abiertas: búsqueda avanzada, SOCMINT en X y en el resto de redes, email y dominios, imagen y geolocalización, análisis e informe, y las herramientas del Kit RASTRO. Ocho niveles conectados, veinte prácticas, una contrarreloj, estrellas, misiones diarias, rangos e insignias.</p>
+      <p>Formación práctica en OSINT y fuentes abiertas: búsqueda avanzada, SOCMINT en X y en el resto de redes, email y dominios, imagen y geolocalización, análisis e informe, y las herramientas del Kit RASTRO. Ocho niveles conectados, veintidós prácticas, una contrarreloj, estrellas, misiones diarias, rangos e insignias.</p>
       <div class="cta"><button class="btn pri" id="goNext">Empezar mi misión</button><a class="btn" href="#juegos">Sala de entrenamiento</a><button class="btn gold" id="rnd">Reto aleatorio</button></div>
       <div class="stats"><div><b id="sLv">0/8</b><span>Niveles superados</span></div><div><b id="sXp">0</b><span>XP</span></div><div><b id="sSt">0</b><span>Estrellas</span></div><div><b id="sBd">0</b><span>Insignias</span></div></div>
     </div>
@@ -322,7 +322,7 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
 <section class="view" id="v-juegos"><div class="band circ"><div class="wrap">
   <div class="crumb"><a href="#inicio">Mapa</a> › Sala de entrenamiento</div>
   <h2 style="margin-top:8px">Sala de entrenamiento</h2>
-  <p class="lead">Veinte prácticas con hasta tres estrellas cada una y una contrarreloj. Repite para mejorar tu marca: la XP crece con tus estrellas.</p>
+  <p class="lead">Veintidós prácticas con hasta tres estrellas cada una y una contrarreloj. Repite para mejorar tu marca: la XP crece con tus estrellas.</p>
   <div id="blitzCard"></div>
   <div class="filt" id="filt"></div>
   <div class="games" id="games"></div>
@@ -444,7 +444,7 @@ const LEVELS = [
 <li><b>Sede electrónica del Catastro</b>: consulta pública de datos no protegidos de inmuebles (referencia, superficie, uso).</li>
 <li><b>Plataforma de Contratación del Sector Público</b>: adjudicatarios y contratos.</li>
 <li><b>Hemerotecas</b> y prensa local: a menudo las únicas en contar hechos de barrio.</li></ul>
-<p>Otros buscadores indexan distinto: <b>Bing</b>, <b>Yandex</b> (fuerte en búsqueda inversa de lugares), <b>Baidu</b> para contenido chino. Una búsqueda seria se repite en varios.</p>`,['l:1-1','l:4-4','t:Fuente abierta']],
+<p>Otros buscadores indexan distinto: <b>Bing</b>, <b>Yandex</b> (fuerte en búsqueda inversa de lugares), <b>Baidu</b> para contenido chino. Una búsqueda seria se repite en varios.</p>`,['l:1-1','l:4-6','t:Fuente abierta']],
 
   ['Archivos web y preservación',`
 <p>Lo que se borra no siempre desaparece: la <b>Wayback Machine</b> (web.archive.org) y <b>archive.today</b> guardan copias históricas. Archiva tú también lo que encuentres: puede desaparecer mañana.</p>
@@ -574,8 +574,8 @@ const LEVELS = [
 
 /* ---------------------------------------------------------------- 5 */
 { name:'Email, teléfono y dominios', short:'Email y dominios', role:'Especialista',
-  desc:'Cabeceras de correo, suplantación, cómo investigar una dirección o un teléfono sin delatarte e infraestructura de dominios.',
-  games:['header','mailpiv'], links:['l:3-4','l:2-3','g:rastro'],
+  desc:'Cabeceras y suplantación, el usuario de un correo, Gravatar, la cuenta de Google y su ID GAIA, teléfonos en compraventa y redes, y dominios.',
+  games:['header','gaia','phone','mailpiv'], links:['l:3-4','l:2-3','g:rastro'],
   lessons:[
   ['Anatomía de un correo',`
 <table><tr><th>Campo</th><th>Qué dice</th></tr>
@@ -592,19 +592,43 @@ const LEVELS = [
 <li>Con <b>Message-ID, fecha e IP</b>, el proveedor emisor puede localizar el envío en sus registros, previo requerimiento.</li></ul>
 <p><b>Authentication-Results</b>: <b>SPF</b> (¿IP autorizada por el dominio?), <b>DKIM</b> (firma del dominio) y <b>DMARC</b> (¿coinciden con el dominio del From?). Un <code>dmarc=fail</code> con un Reply-To ajeno y un tono urgente es una señal muy fuerte de suplantación.</p>`,['g:header','t:DMARC','t:Message-ID']],
 
-  ['Investigar una dirección de correo',`
-<ul><li>Buscarla entre comillas en varios buscadores.</li>
-<li>Comprobar brechas públicas (Have I Been Pwned) para saber en qué servicios se registró.</li>
-<li>Avatar asociado (Gravatar) y perfiles que la muestran.</li>
-<li>El dominio: ¿corporativo, gratuito o desechable?</li>
-<li>La parte local como alias: <code>n.vidal.dev</code> → <code>nvidal</code>, <code>n_vidal</code>…</li></ul>
-<div class="note warn"><b>Lo que delata:</b> iniciar «he olvidado mi contraseña» (muchos servicios avisan al titular), escribirle, o añadir la dirección a una app de mensajería sin protocolo. <b>Lo que es delito:</b> entrar con contraseñas filtradas.</div>`,['g:mailpiv','g:rastro','l:3-4']],
+  ['Investigar un correo: empieza por el usuario',`
+<p>Una dirección tiene dos partes que se investigan por separado: la <b>parte local</b> (lo que va antes de la @) y el <b>dominio</b>.</p>
+<p><b>La parte local suele ser un nombre de usuario reutilizado.</b> Quien se registra como <code>nebu.motos77@…</code> probablemente usa <code>nebu.motos77</code>, <code>nebumotos77</code> o <code>nebu_motos77</code> en redes, foros y juegos. Es uno de los pivotes más rentables de cualquier investigación:</p>
+<ul><li>Genera <b>variantes</b>: quita o cambia puntos y guiones, prueba sin números o con el año.</li>
+<li>Pásalas por un comprobador de alias (RASTRO HUELLA, WhatsMyName…) y por Google entre comillas.</li>
+<li>Cuidado con las partes locales genéricas (<code>info</code>, <code>admin</code>, <code>ventas</code>, <code>juan</code>): no identifican a nadie.</li></ul>
+<p><b>El dominio</b>: ¿gratuito, corporativo o desechable? Si es corporativo, te lleva a una organización y a su web.</p>
+<p>Completa con búsquedas de la dirección entre comillas y con brechas públicas (Have I Been Pwned) para saber en qué servicios se registró.</p>
+<div class="note warn"><b>Lo que delata:</b> iniciar «he olvidado mi contraseña» (muchos servicios avisan al titular), escribirle o añadir la dirección a una app de mensajería sin protocolo. <b>Lo que es delito:</b> entrar con contraseñas filtradas.</div>`,['g:gaia','g:mailpiv','l:3-4']],
 
-  ['Teléfonos',`
-<ul><li>Normaliza el número a formato internacional: <code>+34 612 345 678</code>. El prefijo indica el país; en España, los que empiezan por 6 o 7 son móviles.</li>
-<li>Búscalo en todos sus formatos: <code>"612 345 678" OR "612345678" OR "+34612345678"</code>. Aparece en anuncios, webs de negocios y foros.</li>
-<li>La portabilidad hace que el prefijo no indique el operador actual.</li></ul>
-<div class="note warn">Guardar el número en la agenda de un dispositivo de investigación puede mostrar su foto o nombre en apps de mensajería, pero también puede sugerir tu cuenta al titular. Hazlo solo con protocolo y medios autorizados.</div>`,['l:1-1','l:4-2','t:Fuente abierta']],
+  ['Gravatar: la foto detrás del correo',`
+<p><b>Gravatar</b> asocia una foto y, a veces, un perfil público a una dirección de correo. Lo usan WordPress, GitHub, foros y miles de webs, así que mucha gente lo tiene sin recordarlo.</p>
+<ul><li>La imagen se pide con el <b>hash del correo</b> (en minúsculas y sin espacios): <code>gravatar.com/avatar/&lt;hash&gt;</code>. No hace falta conocer el usuario, basta el email.</li>
+<li>Si existe <b>perfil público</b>, puede mostrar nombre, ubicación, biografía y <b>enlaces a otras cuentas</b>: pivotes directos.</li>
+<li>La foto sirve para <b>búsqueda inversa</b> y para comparar con avatares de otras redes (hash perceptual).</li></ul>
+<p>RASTRO HUELLA lo comprueba automáticamente al analizar un correo, junto a GitHub, GitLab, claves PGP y npm.</p>
+<div class="note">Si devuelve la imagen genérica, no hay Gravatar para ese correo. Eso no descarta nada: solo cierra una vía.</div>`,['g:gaia','l:7-2','t:Gravatar']],
+
+  ['La cuenta de Google y el ID GAIA',`
+<p>Cualquier dirección (sea Gmail o no) puede estar asociada a una <b>cuenta de Google</b>. Esa cuenta tiene un identificador numérico interno y permanente: el <b>ID GAIA</b>. Como el ID de un perfil en X, no cambia aunque cambien el nombre o la foto.</p>
+<p><b>Por qué importa:</b> el ID GAIA es la llave hacia la actividad pública de la cuenta en Google, sobre todo su perfil de <b>colaborador de Google Maps</b>:</p>
+<p><code>google.com/maps/contrib/&lt;ID GAIA&gt;/reviews</code></p>
+<ul><li><b>Reseñas y valoraciones</b>: dónde ha estado, cuándo y con qué opinión.</li>
+<li><b>Fotos subidas</b> a negocios y lugares.</li>
+<li>Patrones: <b>zona habitual</b> (talleres, gasolineras, restaurantes de un mismo barrio), viajes, aficiones, idiomas.</li></ul>
+<p><b>Cómo obtenerlo:</b> RASTRO HUELLA, con una sesión de Google de la <b>cuenta de investigación</b>, devuelve nombre, foto, portada, ID GAIA y el enlace a las reseñas sin avisar al titular. Google sí registra la consulta en la cuenta que tiene la sesión abierta. Otras herramientas conocidas: Epieos y GHunt.</p>
+<div class="note warn">Las reseñas son un <b>indicio de presencia</b>, no una prueba de domicilio. Pueden ser antiguas, de viaje o de favor, y el perfil puede estar restringido. Preserva cada reseña con fecha, captura y hash.</div>`,['g:gaia','l:2-3','t:ID GAIA']],
+
+  ['Teléfonos: dónde buscarlos',`
+<p>Normaliza el número a formato internacional: <code>+34 612 345 678</code>. El prefijo indica el país; en España, los que empiezan por 6 o 7 son móviles. Por la portabilidad, el prefijo no indica el operador actual.</p>
+<p><b>Búscalo en todos sus formatos</b>, porque cada persona lo escribe a su manera:</p>
+<p><code>"612345678" OR "612 345 678" OR "612 34 56 78" OR "612.345.678" OR "612-345-678" OR "+34612345678"</code></p>
+<p><b>Plataformas de compraventa</b> (Milanuncios, Wallapop, eBay, tablones locales): los vendedores ponen el teléfono en el título, en la descripción o <b>dentro de las fotos</b> para esquivar filtros. Combina con <code>site:</code>: <code>site:milanuncios.com "612 345 678"</code>. Un mismo número en varios anuncios destapa otros alias y productos del mismo vendedor.</p>
+<p><b>Comentarios y publicaciones en redes</b>: grupos de Facebook de compraventa, comentarios de Instagram, respuestas en X o canales de Telegram. En X, búscalo en la caja con sus formatos y la pestaña «Más reciente»; en el resto, con Google y <code>site:</code>.</p>
+<ul><li>Para esquivar filtros escriben el número con letras o separado: «seis uno dos…», «612 tres45 678». Prueba también los <b>últimos dígitos</b> entre comillas.</li>
+<li>Si el número está en una imagen, el OCR (RASTRO IMAGE) lo convierte en texto buscable.</li></ul>
+<div class="note warn">Guardar el número en la agenda de un dispositivo de investigación puede mostrar su foto o nombre en apps de mensajería, pero también puede sugerir tu cuenta al titular. Hazlo solo con protocolo y medios autorizados.</div>`,['g:phone','l:7-1','l:1-1']],
 
   ['Dominios e infraestructura',`
 <ul><li><b>WHOIS / RDAP</b>: datos de registro del dominio (a menudo ocultos por privacidad) y fechas de alta.</li>
@@ -618,7 +642,10 @@ const LEVELS = [
   ['Las cabeceras Received se leen…',['De arriba abajo','De abajo arriba','Solo la primera','En cualquier orden'],1,'Cada servidor añade su línea encima.'],
   ['Una víctima te reenvía el correo de phishing. ¿Qué le pides?',['Una captura de pantalla','El mensaje original (.eml) con sus cabeceras','Que lo borre','Que responda al remitente'],1,'El reenvío pierde las cabeceras originales.'],
   ['¿Qué acción puede alertar al titular de un email investigado?',['Buscarlo entre comillas','Consultar brechas públicas','Iniciar la recuperación de contraseña en un servicio','Mirar los registros MX'],2,'Muchos servicios notifican esos intentos.'],
-  ['¿Cómo descubres subdominios sin interactuar con el servidor?',['Escaneo agresivo de puertos','Certificate Transparency (crt.sh)','Llamando al administrador','Adivinando'],1,'Los certificados emitidos son públicos.']]},
+  ['¿Cómo descubres subdominios sin interactuar con el servidor?',['Escaneo agresivo de puertos','Certificate Transparency (crt.sh)','Llamando al administrador','Adivinando'],1,'Los certificados emitidos son públicos.'],
+  ['Investigas <code>nebu.motos77@correo.example</code>. ¿Qué pivote suele ser más rentable?',['Buscar «correo.example» en Google','Tratar «nebu.motos77» como nombre de usuario y buscarlo, con variantes, en redes y foros','Mirar los registros MX','Ninguno'],1,'La parte local suele ser un alias reutilizado.'],
+  ['Tienes el ID GAIA de la cuenta de Google asociada a un correo. ¿A dónde te lleva?',['A su contraseña','A su perfil de colaborador de Google Maps: reseñas y fotos públicas','A su bandeja de entrada','A ningún sitio'],1,'google.com/maps/contrib/ID/reviews.'],
+  ['Un número de teléfono aparece en la foto de un anuncio, no en el texto. ¿Cómo lo haces buscable?',['No se puede','Con OCR (por ejemplo, RASTRO IMAGE) y después buscándolo en todos sus formatos','Llamando','Esperando a que lo escriba'],1,'Muchos vendedores ponen el número en la imagen para esquivar filtros.']]},
 
 /* ---------------------------------------------------------------- 6 */
 { name:'Imagen y geolocalización', short:'Imagen y geo', role:'Investigador',
@@ -701,7 +728,7 @@ const LEVELS = [
 /* ---------------------------------------------------------------- 8 */
 { name:'Kit RASTRO', short:'Kit RASTRO', role:'Operador RASTRO', req:1, kit:true,
   desc:'Las herramientas propias de RASTRO: apps web de pivote por tipo de dato y extensiones de navegador para SOCMINT, preservación, web y pagos.',
-  games:['kit','kitcase'], links:['l:2-3','l:4-4','g:xsim'],
+  games:['kit','kitcase'], links:['l:2-3','l:4-6','g:xsim'],
   lessons:[
   ['El ecosistema RASTRO',`
 <p><b>RASTRO</b> es el kit de herramientas OSINT propio de S3GAD3: <b>apps web de pivote</b> y <b>extensiones para navegadores Chromium</b>, pensadas para la investigación de cibercrimen. Funcionan en el navegador, sin servidor propio ni claves de API, con referencia de caso y exportación de informes.</p>
@@ -721,11 +748,11 @@ const LEVELS = [
 <tr><td>Una imagen</td><td><a href="https://s3gad3.github.io/rastro-image/" target="_blank" rel="noopener">IMAGE</a></td><td>Hashes, EXIF/XMP/IPTC, GPS con doble verificación, búsqueda inversa, ELA, OCR y QR</td></tr>
 <tr><td>Una persona</td><td><a href="https://s3gad3.github.io/rastro-person/" target="_blank" rel="noopener">PERSON</a></td><td>DNI/NIE, matriz de dorks, nivel de confianza para descartar homónimos e informe</td></tr>
 <tr><td>Un inmueble</td><td><a href="https://s3gad3.github.io/rastro-catastro/" target="_blank" rel="noopener">CATASTRO</a></td><td>Datos catastrales no protegidos por referencia, dirección o coordenadas</td></tr>
-<tr><td>Un vehículo de transporte</td><td><a href="https://s3gad3.github.io/rastro-carrier/" target="_blank" rel="noopener">CARRIER</a></td><td>Matrícula normalizada, consulta al REAT y cuaderno de hallazgos</td></tr></table>`,['g:kit','l:7-4','l:4-4']],
+<tr><td>Un vehículo de transporte</td><td><a href="https://s3gad3.github.io/rastro-carrier/" target="_blank" rel="noopener">CARRIER</a></td><td>Matrícula normalizada, consulta al REAT y cuaderno de hallazgos</td></tr></table>`,['g:kit','l:7-4','l:4-6']],
 
   ['Extensiones SOCMINT',`
 <ul><li><b>SOCIAL ID</b>: obtiene el <b>ID numérico</b> de perfiles de Instagram, TikTok y X (y la conversión inversa ID → usuario en Instagram y X) y deduce la <b>fecha de creación</b> a partir del ID. Admite lotes. Es la lección «El ID: lo primero cuando llega un caso» hecha herramienta.</li>
-<li><b>HUELLA</b>: comprueba un usuario en 78 plataformas o un email con 17 adaptadores <b>que no notifican al titular</b>. Verifica cada positivo contra un alias inexistente para descartar falsos positivos y compara avatares por hash perceptual.</li>
+<li><b>HUELLA</b>: comprueba un usuario en 78 plataformas o un email con 17 adaptadores <b>que no notifican al titular</b>, entre ellos Gravatar y, con la sesión de Google de la cuenta de investigación, la <b>cuenta de Google</b>: nombre, foto, <b>ID GAIA</b> y enlace a sus <b>reseñas de Google Maps</b>. Verifica cada positivo contra un alias inexistente para descartar falsos positivos y compara avatares por hash perceptual.</li>
 <li><b>IG-RELATIONS</b> y <b>X-RELATIONS</b>: registran los seguidores y seguidos que la plataforma muestra a tu sesión mientras desplazas la lista. Detectan recíprocos (círculo cercano), perfiles comunes entre varios objetivos y rutas, y exportan a Maltego, i2 o Gephi.</li>
 <li><b>CAPTURE</b>: preserva publicaciones y perfiles de Instagram, TikTok y webs (MHTML/JSON, vídeo de la pestaña, descarga de medios) en un paquete ZIP con manifiesto y SHA-256.</li></ul>
 <div class="note warn">Las extensiones RELATIONS trabajan con la sesión iniciada: usa siempre la cuenta de investigación y revisa la <b>cobertura</b> (lo capturado frente a la cifra que declara el perfil) antes de sacar conclusiones.</div>`,['g:kitcase','l:2-3','l:3-1']],
@@ -737,7 +764,7 @@ const LEVELS = [
 <li><b>CONTACT</b>: extrae emails, teléfonos y redes, incluso ofuscados, y los compara con versiones antiguas de la Wayback Machine.</li>
 <li><b>PAYINT</b>: en la página de pago identifica la pasarela (Stripe, PayPal, SumUp, Redsys, Adyen…), el <b>ID de comerciante</b> y los descriptores: el dato clave para dirigirse a la pasarela.</li>
 <li><b>PAYPAL</b> (experimental): datos visibles de perfiles públicos de PayPal.Me.</li></ul>
-<div class="note">La geolocalización de una IP es aproximada y un CDN oculta el servidor real. Son indicios que se contrastan, no conclusiones.</div>`,['g:kitcase','l:4-4','l:1-2']],
+<div class="note">La geolocalización de una IP es aproximada y un CDN oculta el servidor real. Son indicios que se contrastan, no conclusiones.</div>`,['g:kitcase','l:4-6','l:1-2']],
 
   ['Del dato al informe con LINK',`
 <p><b><a href="https://s3gad3.github.io/rastro-link/" target="_blank" rel="noopener">RASTRO LINK</a></b> convierte la investigación en un <b>grafo editable</b> de entidades (teléfonos, SIM, IMEI, personas, cuentas…), cada una con su ficha, fuente y fecha. Analiza la estructura, importa JSON/CSV y exporta a JSON, CSV, PNG, HTML y PDF, todo en local.</p>
@@ -769,6 +796,8 @@ const GAMES = {
   ficha:   {t:'Ficha de preservación',   d:'Qué documentar de un perfil antes de que desaparezca.', lv:3, xp:40},
   rastro:  {t:'Sigue el rastro',         d:'Pivota desde un alias hasta un informe sólido.', lv:3, xp:70},
   header:  {t:'Cabeceras al descubierto',d:'Disecciona un correo de phishing línea a línea.', lv:4, xp:70},
+  gaia:    {t:'Pivota el correo',        d:'Del email al usuario, Gravatar, ID GAIA y reseñas de Google Maps.', lv:4, xp:90, star:1},
+  phone:   {t:'Caza el teléfono',        d:'Encuentra un número en compraventa y redes, en todos sus formatos.', lv:4, xp:70},
   mailpiv: {t:'¿Adelante o alto?',       d:'Técnicas sobre un email: discretas, arriesgadas o ilegales.', lv:4, xp:60},
   geo:     {t:'Geolocaliza la escena',   d:'Encuentra las pistas y deduce el país.', lv:5, xp:60},
   exif:    {t:'Metadatos que hablan',    d:'Decide qué hacer con lo que dice el EXIF.', lv:5, xp:50},
@@ -793,6 +822,8 @@ const BADGES = {
   socdork:    {n:'Dorks sociales',       d:'Tres estrellas en Dorks sociales.',         t:'oro',    go:'g:socdork'},
   rastro:     {n:'Pivotador',            d:'Tres estrellas en Sigue el rastro.',        t:'oro',    go:'g:rastro'},
   header:     {n:'Lector de cabeceras',  d:'Tres estrellas en Cabeceras al descubierto.',t:'oro',   go:'g:header'},
+  gaia:       {n:'Rastro en Google',     d:'Tres estrellas en Pivota el correo.',       t:'elite',  go:'g:gaia'},
+  phone:      {n:'Cazanúmeros',          d:'Tres estrellas en Caza el teléfono.',       t:'oro',    go:'g:phone'},
   mailpiv:    {n:'Discreción ante todo', d:'Tres estrellas en ¿Adelante o alto?',       t:'plata',  go:'g:mailpiv'},
   geo:        {n:'Ojo de halcón',        d:'Tres estrellas en Geolocaliza la escena.',  t:'oro',    go:'g:geo'},
   original:   {n:'Primera aparición',    d:'Tres estrellas en Primera aparición.',      t:'plata',  go:'g:original'},
@@ -826,7 +857,7 @@ const GLOSSARY = [
  ['BLUF','Bottom Line Up Front: la conclusión al principio del informe.','l:6-3'],
  ['Bot','Cuenta automatizada que publica o interactúa sin intervención humana directa.','l:2-4'],
  ['BORME','Boletín Oficial del Registro Mercantil: sociedades, cargos y ceses.','l:1-2'],
- ['Certificate Transparency','Registros públicos de certificados TLS; sirven para descubrir subdominios.','l:4-4'],
+ ['Certificate Transparency','Registros públicos de certificados TLS; sirven para descubrir subdominios.','l:4-6'],
  ['Corroboración','Confirmación de un dato por una fuente independiente del origen.','l:6-0'],
  ['Cronolocalización','Determinar cuándo se tomó una imagen o vídeo.','l:5-2'],
  ['DMARC','Política del dominio remitente que comprueba SPF y DKIM frente al From.','l:4-1'],
@@ -850,6 +881,9 @@ const GLOSSARY = [
  ['SOCMINT','Inteligencia de redes sociales.','l:2-0'],
  ['Sock puppet','Cuenta de investigación con identidad ficticia, usada solo para observar.','l:0-3'],
  ['Kit RASTRO','Herramientas OSINT propias de S3GAD3: apps web de pivote y extensiones de navegador.','l:7-0'],
+ ['ID GAIA','Identificador numérico permanente de una cuenta de Google; da acceso a su perfil público de Google Maps.','l:4-4'],
+ ['Gravatar','Servicio que asocia una foto y un perfil público a una dirección de correo.','l:4-3'],
+ ['Parte local','Lo que va antes de la @ en un correo; suele ser un nombre de usuario reutilizado.','l:4-2'],
  ['Hash perceptual','Huella de una imagen que permite reconocer imágenes parecidas aunque cambien de tamaño o formato.','l:7-2']
 ];
 
@@ -902,6 +936,8 @@ const GLYPH = {
   imparable:'M26 4c4 10 14 14 14 26a14 14 0 0 1-28 0c0-8 6-10 8-18 2 6 6 6 6 6z', constancia:'M8 12h36v32H8zM8 22h36M18 6v10M34 6v10M18 32l5 5 10-10',
   estrellas:'M26 5l6 13 14 2-10 10 3 14-13-7-13 7 3-14L6 20l14-2z',
   kit:'M8 18h36v24H8zM18 18v-6h16v6M8 28h36M24 26v4h4v-4',
+  gaia:'M42 26c0 9-7 16-16 16a16 16 0 1 1 11-28M26 26h16',
+  phone:'M16 6h20v40H16zM22 40h8M22 12h8',
   kitcase:'M14 14a8 8 0 1 0 0 .1M38 12a5 5 0 1 0 0 .1M38 40a5 5 0 1 0 0 .1M12 40a4 4 0 1 0 0 .1M21 18l13-5M20 18l14 19M16 21l-3 15',
   relampago:'M26 6a20 20 0 1 0 0 40a20 20 0 0 0 0-40M26 14v12l8 5',
   tormenta:'M14 30a10 10 0 0 1 2-20 12 12 0 0 1 22 4 8 8 0 0 1 0 16M28 30l-6 10h8l-4 8',
@@ -1588,6 +1624,8 @@ GAME.mailpiv = () => runSort('mailpiv', {
     ['Buscar la dirección entre comillas en varios buscadores',0,'Discreto y sin contacto.'],
     ['Consultar si aparece en brechas públicas (Have I Been Pwned)',0,'Informa de la exposición sin tocar la cuenta.'],
     ['Comprobar si tiene un avatar público asociado (Gravatar)',0,'Información pública vinculada al email.'],
+    ['Obtener el ID GAIA y las reseñas de Google Maps con la cuenta de investigación (RASTRO HUELLA)',0,'No avisa al titular. Google registra la consulta en la cuenta de investigación, no en la tuya.'],
+    ['Buscar la parte local del correo como nombre de usuario en otras plataformas',0,'Pivote discreto y muy rentable.'],
     ['Analizar el dominio: WHOIS, MX, ¿es desechable?',0,'No interactúa con el titular.'],
     ['Iniciar «He olvidado mi contraseña» en sus servicios',1,'Muchos servicios notifican al titular.'],
     ['Añadir el email a una app de mensajería para ver su foto',1,'Puede sugerir tu cuenta al objetivo. Solo con protocolo.'],
@@ -1710,7 +1748,9 @@ GAME.kit = () => {
     ['Una cuenta de GitHub: buscas los emails que aparecen en sus commits.','GH'],
     ['Debes ordenar en un grafo los teléfonos, SIM, IMEI y cuentas del caso.','LINK'],
     ['Te facilitan un IBAN al que las víctimas hicieron transferencias.','FININT'],
-    ['Quieres preservar con hash las publicaciones de un perfil de TikTok.','CAPTURE']]).slice(0, 10);
+    ['Quieres preservar con hash las publicaciones de un perfil de TikTok.','CAPTURE'],
+    ['De un correo quieres el ID GAIA de su cuenta de Google y sus reseñas de Google Maps.','HUELLA'],
+    ['Un número de teléfono aparece dentro de la foto de un anuncio y necesitas el texto.','IMAGE']]).slice(0, 10);
   let n = 0, ok = 0, t = 100;
   const step = () => {
     stopTimer();
@@ -1772,6 +1812,27 @@ GAME.blitz = () => {
   step();
   timer = setInterval(() => { time -= .1; const el = $('#tm'), bt = $('#bt'); if (el) el.style.width = Math.max(0, time / 60 * 100) + '%'; if (bt) bt.textContent = Math.max(0, Math.ceil(time)); if (time <= 0) end(); }, 100);
 };
+
+/* ================= NIVEL 5 · correo y teléfono ================= */
+GAME.gaia = () => runSteps('gaia', {
+  intro:'Un vendedor fraudulento facilita el correo <b>n.vidal.dev@correo.example</b> (ficticio). Pivota desde él sin alertarle.',
+  graph:{start:'e', end:'c', nodes:{e:[60,150,'n.vidal.dev@…'], u:[190,60,'Alias nvidaldev'], gh:[330,40,'GitHub y foro'], g:[190,240,'Gravatar'], gl:[330,150,'Cuenta Google'], r:[450,240,'Reseñas Maps'], z:[565,240,'Zona habitual'], c:[565,90,'Informe']}},
+  steps:[
+    ['¿Por dónde empiezas?',[['Tratar «n.vidal.dev» como nombre de usuario y probar variantes (nvidaldev, n_vidal…)'],['Escribirle para ver si responde','Alertarías al investigado.'],['Iniciar «he olvidado mi contraseña» en Google para ver su teléfono parcial','Puede notificar al titular.']],0,['u','gh'],[['e','u'],['u','gh']],'La variante «nvidaldev» existe en GitHub y en un foro de motor.'],
+    ['¿Qué compruebas a partir del propio correo, sin tocar su cuenta?',[['Enviarle un correo con un píxel de seguimiento','Es interactuar: requiere autorización.'],['Gravatar: con el hash del correo obtienes su foto y, si lo hay, su perfil público'],['Nada más: un correo no da para más','Da para mucho más.']],1,['g'],[['e','g'],['g','gh']],'Gravatar con foto propia: coincide con el avatar de GitHub por hash perceptual. Vínculo fuerte.'],
+    ['¿Tiene ese correo cuenta de Google?',[['Lo compruebas con tu cuenta personal de Google','La consulta quedaría registrada en tu cuenta.'],['RASTRO HUELLA con la sesión de Google de la cuenta de investigación: nombre, foto e ID GAIA'],['Pruebas contraseñas habituales','Acceso ilícito: delito.']],1,['gl'],[['e','gl']],'Cuenta de Google «N. Vidal». ID GAIA 109876543210987654321 (ficticio).'],
+    ['Con el ID GAIA, ¿dónde miras?',[['En su Gmail','No es accesible ni lícito.'],['En su perfil de colaborador de Google Maps: reseñas y fotos públicas'],['En su Google Drive','No es público.']],1,['r'],[['gl','r']],'38 reseñas: un taller de motos, dos gasolineras y un bar, todos en la Ribera, y fotos de motos en el taller.'],
+    ['¿Qué pones en el informe?',[['«Vive encima del bar que reseña.»','Una reseña no prueba domicilio.'],['«Es probable que su zona habitual de actividad sea la Ribera.» Con las reseñas preservadas con fecha, captura y hash.'],['Nada: las reseñas no son fiables','Son un indicio valioso si se contrasta.']],1,['z','c'],[['r','z'],['z','c'],['gh','c']],'Conclusión prudente y trazable.']],
+  end: err => (err ? err + ' paso(s) en falso. ' : 'Pivote impecable. ') + 'Usuario → Gravatar → cuenta de Google → ID GAIA → reseñas: cada paso, sin que el titular lo sepa.'
+});
+
+GAME.phone = () => runBuilder('phone', [
+  ['Anuncios de Milanuncios con el número 612 345 678, escrito con o sin espacios.',['site:milanuncios.com','"612 345 678"','OR','"612345678"'],['site:milanuncios.es','filetype:jpg','"612 345"']],
+  ['Anuncios de Wallapop con el número escrito sin espacios.',['site:wallapop.com','"612345678"'],['site:wallapop.es','intitle:wallapop','-612345678']],
+  ['Publicaciones y comentarios de Facebook con el número en formato internacional.',['site:facebook.com','"+34612345678"'],['site:fb.example','"+34"','intext:facebook']],
+  ['En la caja de búsqueda de X: publicaciones con el número escrito con o sin espacios.',['"612345678"','OR','"612 345 678"'],['site:x.com','from:612345678','filter:phone']],
+  ['El número escrito con puntos o con guiones, en cualquier web.',['"612.345.678"','OR','"612-345-678"'],['612*345','"612 345 678"','site:*.es']]
+], 'Construye la consulta…');
 
 boot();
 })();
