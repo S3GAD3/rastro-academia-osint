@@ -178,7 +178,7 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
 .timer{height:6px;background:var(--gold);border-radius:9px;transition:width .1s linear}
 .toasts{position:fixed;right:16px;bottom:16px;z-index:70;display:grid;gap:8px}
 .toast{background:#000a3d;color:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px #0008;border:1px solid var(--line);border-left:5px solid var(--cy);font-weight:700;animation:in .3s}
-.toast.b{border-left-color:var(--gold)}
+
 @keyframes in{from{transform:translateY(16px);opacity:0}}
 /* celebration */
 .cele{position:fixed;inset:0;z-index:80;background:#00051ff0;display:none;place-items:center;overflow:hidden;padding:16px}
@@ -194,6 +194,7 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
 @media(max-width:900px){.hero .wrap,.ach,.lvl{grid-template-columns:minmax(0,1fr)}.logo{max-width:380px}}
 @media(max-width:600px){.map{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{position:static;gap:8px}.nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto}.nav a{padding:8px 10px;white-space:nowrap}.xp{min-width:0;flex:1 1 100%}.sort{grid-template-columns:minmax(0,1fr)}.hero .wrap>div:first-child{order:2}}
 
+/* ==================== componentes de juego y gamificación ==================== */
 /* ---------- utilidades ---------- */
 .mut{color:var(--mut)}.small{font-size:14px}.center{text-align:center}.gold-t{color:var(--gold)}.warn-t{color:var(--gold)}
 .wide{width:100%;justify-content:center;margin-top:12px}
@@ -221,8 +222,6 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
 .mi .mv{font:800 14px Montserrat;color:var(--cy)}.mi .pb{grid-column:2/4}
 .trio.stack{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:0}
 .lcm{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.lst{color:var(--gold);font:800 14px Montserrat}
-.small-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-top:6px;padding:14px}.small-stats b{display:block;font:900 22px Montserrat;color:var(--cy)}.small-stats span{font-size:13px;color:var(--mut)}
-.step>.rx{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
 /* ---------- juegos ---------- */
 .sort.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sort button.ok{box-shadow:0 0 0 3px var(--ok) inset}
@@ -281,6 +280,11 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
 .sp:hover span{color:var(--cy)}.sp b{text-align:right;color:var(--cy);font-family:Montserrat;font-size:13px}
 @media(max-width:900px){.cred,.blitz{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cred-id{grid-template-columns:80px minmax(0,1fr)}.cred-id .medal{width:80px;height:100px}.kitopts{grid-template-columns:minmax(0,1fr)}.snd{order:2}}
+/* ---------- geolocalización ---------- */
+.scene [data-c]{cursor:pointer;outline:none}.scene [data-c]:focus-visible{filter:drop-shadow(0 0 6px #19e3ee) drop-shadow(0 0 3px #19e3ee)}
+.scene [data-c].found{filter:drop-shadow(0 0 5px #3fe0a0)}
+.lesson td,.lesson th{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){.lesson table{font-size:14px}.lesson td,.lesson th{padding:6px 5px}}
 
 </style>
 </head>
@@ -977,9 +981,11 @@ function paintSound() { const b = $('#snd'); b.textContent = S.sound ? 'Sonido: 
 
 /* ---------- celebraciones ---------- */
 const celeQueue = [];
-function celebrate(item) { celeQueue.push(item); if (celeQueue.length === 1) setTimeout(showCele, 450); }
+let celeHeld = false;
+function holdCele(on) { celeHeld = on; if (!on && celeQueue.length && !$('#cele').classList.contains('open')) setTimeout(showCele, 450); }
+function celebrate(item) { celeQueue.push(item); if (celeQueue.length === 1 && !celeHeld) setTimeout(showCele, 450); }
 function showCele() {
-  const c = celeQueue[0]; if (!c) return;
+  const c = celeQueue[0]; if (!c || celeHeld) return;
   $('#cm').innerHTML = c.svg; $('#cm').style.setProperty('--glow', c.glow);
   $('#ck').textContent = c.kick; $('#cn').textContent = c.title; $('#cd').textContent = c.sub;
   const colors = ['#19e3ee','#f9b800','#ffffff','#7ff6ff'];
@@ -1074,8 +1080,8 @@ function go(r) {
 const MODAL = $('#modal'), MC = $('#mc');
 let timer = null;
 const stopTimer = () => clearInterval(timer);
-function openModal(html) { MC.innerHTML = html; MODAL.classList.add('open'); document.body.style.overflow = 'hidden'; MODAL.scrollTop = 0; paintCombo(); }
-function closeModal() { MODAL.classList.remove('open'); document.body.style.overflow = ''; stopTimer(); }
+function openModal(html, keepScroll) { const y = MODAL.scrollTop; MC.innerHTML = html; MODAL.classList.add('open'); document.body.style.overflow = 'hidden'; MODAL.scrollTop = keepScroll ? y : 0; paintCombo(); }
+function closeModal() { MODAL.classList.remove('open'); document.body.style.overflow = ''; stopTimer(); holdCele(false); }
 const head = (kick, title) => `<div class="kick">${kick}</div><h3>${title}</h3>`;
 const gameHead = (k, sub) => head('JUEGO · NIVEL ' + (GAMES[k].lv + 1) + (sub ? ' · ' + sub : ''), GAMES[k].t);
 
@@ -1133,6 +1139,7 @@ function openBadge(id) {
 /* ---------- final de juego: estrellas y XP ---------- */
 function finishGame(k, stars, msg) {
   const g = GAMES[k]; stars = Math.max(0, Math.min(3, stars));
+  holdCele(false);
   const prev = S.stars[k] || 0, best = Math.max(prev, stars);
   if (stars > prev) S.stars[k] = stars;
   const target = Math.round(g.xp * best / 3), delta = target - (S.gxp[k] || 0);
@@ -1231,7 +1238,7 @@ function renderGames() {
 
 function renderAchievements(ri, passed) {
   const nx = RANKS[ri + 1], pct = nx ? Math.round((S.xp - RANKS[ri][1]) / (nx[1] - RANKS[ri][1]) * 100) : 100;
-  $('#cred').innerHTML = `<div class="cred"><div class="cred-id"><div class="cm" style="--glow:${TIERS[RANK_TIER[ri]][1]}">${medalSVG('', RANK_TIER[ri], ri + 1)}</div><div><div class="kick">CREDENCIAL DE AGENTE</div><input id="alias" class="alias" value="${esc(S.alias)}" placeholder="Tu alias de agente" maxlength="32" aria-label="Alias de agente"><h3>${RANKS[ri][0]}</h3><div class="pb"><i style="width:${pct}%"></i></div><p class="mut small">${S.xp} XP${nx ? ' · ' + (nx[1] - S.xp) + ' para ' + nx[0] : ' · rango máximo'}</p>
+  $('#cred').innerHTML = `<div class="cred"><div class="cred-id"><div class="cm" style="--glow:${TIERS[RANK_TIER[ri]][1]}">${medalSVG('', RANK_TIER[ri], ri + 1)}</div><div><div class="kick">CREDENCIAL DE AGENTE</div><input type="text" id="alias" class="alias" value="${esc(S.alias)}" placeholder="Tu alias de agente" maxlength="32" aria-label="Alias de agente"><h3>${RANKS[ri][0]}</h3><div class="pb"><i style="width:${pct}%"></i></div><p class="mut small">${S.xp} XP${nx ? ' · ' + (nx[1] - S.xp) + ' para ' + nx[0] : ' · rango máximo'}</p>
    <div class="cred-stats"><span><b>${totalStars()}</b> estrellas</span><span><b>${S.badges.length}</b> insignias</span><span><b>${streakDays()}</b> días de racha</span><span><b>${S.topCombo}</b> mejor combo</span><span><b>${S.blitz[0] ? S.blitz[0].s : 0}</b> récord relámpago</span></div></div></div>
    <div class="spec"><div class="kick">ESPECIALIDADES</div>${LEVELS.map((L, i) => { const p = levelProgress(i); return `<a class="sp" href="#nivel-${i + 1}"><span>${S.claimed['dom-' + i] ? '♛ ' : ''}${L.short}</span><div class="pb"><i style="width:${p}%"></i></div><b>${p}%</b></a>`; }).join('')}</div></div>`;
   $('#ladder').innerHTML = RANKS.map((r, i) => `<div class="step ${i <= ri ? 'got' : ''} ${i === ri ? 'cur' : ''}"><span class="ri">${i + 1}</span><b>${r[0]}</b><span class="rx">${r[1]} XP</span></div>`).join('') +
@@ -1291,6 +1298,7 @@ const GAME = {};
 /* ---------- motor: clasificar tarjetas ---------- */
 function runSort(k, o) {
   const items = shuffle(o.items); let n = 0, ok = 0, grave = 0;
+  if (o.timer) holdCele(true);
   const step = () => {
     stopTimer();
     if (n >= items.length) { const st = o.cap && grave ? Math.min(1, starsFromRatio(ok / items.length)) : starsFromRatio(ok / items.length); return finishGame(k, st, o.end(ok, items.length, grave)); }
@@ -1311,11 +1319,11 @@ function runSort(k, o) {
 /* ---------- motor: construir consultas ---------- */
 function runBuilder(k, challenges, label) {
   let n = 0, sel = [], fails = 0, toks = null;
-  const draw = () => {
+  const draw = keep => {
     const [goal, ans, extra] = challenges[n]; toks = toks || shuffle(ans.concat(extra));
-    openModal(gameHead(k, 'RETO ' + (n + 1) + '/' + challenges.length) + `<div class="note"><b>Objetivo:</b> ${goal}</div><div class="qbar" aria-live="polite">${sel.length ? sel.map(esc).join(' ') : `<span class="mut">${label}</span>`}</div><div class="chips">${toks.map((t, i) => `<button class="chip tok ${sel.includes(t) ? 'on' : ''}" data-t="${i}">${esc(t)}</button>`).join('')}</div><div class="row"><button class="btn" id="clr">Borrar</button><button class="btn pri" id="chk">Buscar</button></div><div id="fb"></div>`);
-    $$('[data-t]', MC).forEach(b => b.onclick = () => { const t = toks[+b.dataset.t]; sel = sel.includes(t) ? sel.filter(x => x !== t) : sel.concat(t); draw(); });
-    $('#clr').onclick = () => { sel = []; draw(); };
+    openModal(gameHead(k, 'RETO ' + (n + 1) + '/' + challenges.length) + `<div class="note"><b>Objetivo:</b> ${goal}</div><div class="qbar" aria-live="polite">${sel.length ? sel.map(esc).join(' ') : `<span class="mut">${label}</span>`}</div><div class="chips">${toks.map((t, i) => `<button class="chip tok ${sel.includes(t) ? 'on' : ''}" data-t="${i}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join('')}</div><div class="row"><button class="btn" id="clr">Borrar</button><button class="btn pri" id="chk">Buscar</button></div><div id="fb"></div>`, keep);
+    $$('[data-t]', MC).forEach(b => b.onclick = () => { const t = toks[+b.dataset.t]; sel = sel.includes(t) ? sel.filter(x => x !== t) : sel.concat(t); draw(true); });
+    $('#clr').onclick = () => { sel = []; draw(true); };
     $('#chk').onclick = () => {
       const ok = sel.length === ans.length && ans.every(a => sel.includes(a)); answer(ok);
       if (!ok) { fails++; $('#fb').innerHTML = '<div class="fb b">Aún no. Cada pieza debe cumplir una parte del objetivo y no debe sobrar ninguna.</div>'; return; }
@@ -1348,12 +1356,12 @@ function runSteps(k, o) {
 GAME.ciclo = () => {
   const F = ['Dirección y planificación','Obtención','Procesamiento','Análisis y producción','Difusión','Retroalimentación'];
   let pos = 0, lives = 3; const pool = shuffle(F.map((f, i) => i));
-  const draw = () => {
-    openModal(gameHead('ciclo') + `<p>Pulsa las fases en el orden correcto. Vidas: <b class="gold-t">${'●'.repeat(lives)}${'○'.repeat(3 - lives)}</b></p><div class="slots">${F.map((f, i) => `<div class="slot ${i < pos ? 'f' : ''}">${i + 1}. ${i < pos ? f : '…'}</div>`).join('')}</div><div class="chips">${pool.map(i => `<button class="chip" data-i="${i}" ${i < pos ? 'disabled' : ''}>${F[i]}</button>`).join('')}</div>`);
+  const draw = keep => {
+    openModal(gameHead('ciclo') + `<p>Pulsa las fases en el orden correcto. Vidas: <b class="gold-t">${'●'.repeat(lives)}${'○'.repeat(3 - lives)}</b></p><div class="slots">${F.map((f, i) => `<div class="slot ${i < pos ? 'f' : ''}">${i + 1}. ${i < pos ? f : '…'}</div>`).join('')}</div><div class="chips">${pool.map(i => `<button class="chip" data-i="${i}" ${i < pos ? 'disabled' : ''}>${F[i]}</button>`).join('')}</div>`, keep);
     $$('[data-i]', MC).forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
-      if (i === pos) { pos++; answer(true); if (pos === 6) return finishGame('ciclo', lives, 'Dirección, obtención, procesamiento, análisis, difusión y retroalimentación. Es un ciclo: cada respuesta abre nuevas preguntas.'); draw(); }
-      else { lives--; answer(false); b.classList.add('shake'); if (!lives) return finishGame('ciclo', 0, 'Repasa la lección «El requerimiento: la pregunta manda» y vuelve a intentarlo.'); setTimeout(draw, 350); }
+      if (i === pos) { pos++; answer(true); if (pos === 6) return finishGame('ciclo', lives, 'Dirección, obtención, procesamiento, análisis, difusión y retroalimentación. Es un ciclo: cada respuesta abre nuevas preguntas.'); draw(true); }
+      else { lives--; answer(false); b.classList.add('shake'); if (!lives) return finishGame('ciclo', 0, 'Repasa la lección «El requerimiento: la pregunta manda» y vuelve a intentarlo.'); setTimeout(() => draw(true), 350); }
     });
   };
   draw();
@@ -1483,17 +1491,17 @@ const xpost = p => { const a = XACC[p.u]; return `<article class="tw"><span clas
 GAME.xsim = () => {
   let n = 0, err = 0, fails = 0, q = '';
   const OPS = ['from:','to:','since:','until:','filter:media','filter:links','-filter:replies','filter:replies','min_faves:','lang:','OR','-from:'];
-  const draw = () => {
+  const draw = keep => {
     const c = XCHAL[n];
     openModal(gameHead('xsim', 'RETO ' + (n + 1) + '/' + XCHAL.length) + `<div class="note"><b>Encuentra:</b> ${c[0]}</div>
     <div class="xs"><div class="xbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="xq" value="${esc(q)}" placeholder="Buscar en X" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Consulta de búsqueda"></div>
     <div class="xops">${OPS.map(o => `<button class="xop" data-op="${o}">${o}</button>`).join('')}</div>
     <div class="xtabs"><span>Destacado</span><span class="on">Más reciente</span><span>Personas</span><span>Multimedia</span></div>
     <div id="xinfo" class="xinfo"></div><div id="xres" class="xres"></div></div>
-    <div class="row"><button class="btn" id="xh">Pista</button>${fails >= 2 ? '<button class="btn" id="xs">Ver solución</button>' : ''}<button class="btn pri" id="xc">Comprobar</button></div><div id="fb"></div>`);
+    <div class="row"><button class="btn" id="xh">Pista</button>${fails >= 2 ? '<button class="btn" id="xs">Ver solución</button>' : ''}<button class="btn pri" id="xc">Comprobar</button></div><div id="fb"></div>`, keep);
     const inp = $('#xq');
     const run = () => { q = inp.value; const r = xsearch(q); $('#xinfo').innerHTML = (r.warn.length ? `<span class="warn-t">Ignorado: ${r.warn.map(esc).join(', ')}</span> · ` : '') + (r.empty ? 'Escribe una consulta.' : r.res.length + ' resultado' + (r.res.length === 1 ? '' : 's')); $('#xres').innerHTML = r.res.map(xpost).join('') || (r.empty ? '' : '<p class="mut center">No hay resultados para esta búsqueda.</p>'); };
-    inp.oninput = run; run(); inp.focus();
+    inp.oninput = run; run(); if (!keep) inp.focus();
     $$('[data-op]', MC).forEach(b => b.onclick = () => { inp.value = (inp.value.trim() + ' ' + b.dataset.op).trim(); inp.focus(); run(); });
     $('#xh').onclick = () => { err++; $('#fb').innerHTML = `<div class="fb">${c[1]}</div>`; };
     if ($('#xs')) $('#xs').onclick = () => { err += 2; inp.value = c[2]; run(); $('#fb').innerHTML = `<div class="fb">Solución: <code>${esc(c[2])}</code>. Pulsa «Comprobar».</div>`; };
@@ -1501,7 +1509,7 @@ GAME.xsim = () => {
       const ids = xsearch(inp.value).res.map(p => p.id).sort((a, b) => a - b), exp = c[3].slice().sort((a, b) => a - b);
       const ok = ids.length === exp.length && ids.every((v, i) => v === exp[i]); answer(ok);
       if (!ok) { err++; fails++; const extra = ids.filter(i => !exp.includes(i)).length, miss = exp.filter(i => !ids.includes(i)).length;
-        $('#fb').innerHTML = `<div class="fb b">Aún no: ${miss ? 'faltan ' + miss + ' publicación(es)' : ''}${miss && extra ? ' y ' : ''}${extra ? 'sobran ' + extra : ''}.</div>`; if (fails === 2) draw(); return; }
+        $('#fb').innerHTML = `<div class="fb b">Aún no: ${miss ? 'faltan ' + miss + ' publicación(es)' : ''}${miss && extra ? ' y ' : ''}${extra ? 'sobran ' + extra : ''}.</div>`; if (fails === 2) { draw(true); $('#fb').innerHTML = '<div class="fb b">Aún no. Ya puedes ver la solución si la necesitas.</div>'; } return; }
       $('#fb').innerHTML = `<div class="fb g"><b>¡Encontrado!</b> Una consulta posible: <code>${esc(c[2])}</code></div><div class="row"><span></span><button class="btn pri" id="nx">${n < XCHAL.length - 1 ? 'Siguiente reto' : 'Terminar'}</button></div>`;
       $('#nx').onclick = () => { n++; q = ''; fails = 0; if (n < XCHAL.length) draw(); else finishGame('xsim', starsFromErrors(err, 1, 5), 'Has buscado dentro de perfiles como en una investigación real: por fechas, por tipo de contenido, por destinatario, por idioma y excluyendo al propio autor. En X real, usa la pestaña «Más reciente» y documenta cada consulta.'); };
     };
@@ -1526,8 +1534,8 @@ GAME.idp = () => {
       b.onclick = act; b.onkeydown = e => { if (e.key === 'Enter') act(); }; });
   };
   const last = () => {
-    openModal(gameHead('idp', 'FINAL') + `<p>Tres semanas después, <code>@luna_vg</code> ya no existe. Encuentras <code>@lunav_2</code> y en su código figura <code>"rest_id": "1458392017734561792"</code>. ¿Qué concluyes?</p><div class="opts"><button class="opt" data-i="0">Son personas distintas: el alias es diferente</button><button class="opt" data-i="1">Es la misma cuenta, que ha cambiado de alias: lo documento con captura, fecha y hora UTC</button><button class="opt" data-i="2">No se puede saber nada sin el nombre real</button></div>`);
-    $$('.opt', MC).forEach(b => b.onclick = () => { const ok = b.dataset.i === '1'; answer(ok); if (ok) finishGame('idp', starsFromErrors(err), 'Por esto el ID es lo primero que se fija cuando llega una investigación: el alias cambia, el ID permanece.'); else { err++; b.classList.add('ko'); b.disabled = true; } });
+    openModal(gameHead('idp', 'FINAL') + `<p>Tres semanas después, <code>@luna_vg</code> ya no existe. Encuentras <code>@lunav_2</code> y en su código figura <code>"rest_id": "1458392017734561792"</code>. ¿Qué concluyes?</p><div class="opts"><button class="opt" data-i="0">Son personas distintas: el alias es diferente</button><button class="opt" data-i="1">Es la misma cuenta, que ha cambiado de alias: lo documento con captura, fecha y hora UTC</button><button class="opt" data-i="2">No se puede saber nada sin el nombre real</button></div><div id="fb"></div>`);
+    $$('.opt', MC).forEach(b => b.onclick = () => { const ok = b.dataset.i === '1'; answer(ok); if (ok) finishGame('idp', starsFromErrors(err), 'Por esto el ID es lo primero que se fija cuando llega una investigación: el alias cambia, el ID permanece.'); else { err++; b.classList.add('ko'); b.disabled = true; $('#fb').innerHTML = '<div class="fb b">No. Fíjate en qué dato no cambia nunca.</div>'; } });
   };
   draw();
 };
@@ -1638,22 +1646,35 @@ GAME.mailpiv = () => runSort('mailpiv', {
 /* ================= NIVEL 6 ================= */
 GAME.geo = () => {
   const CL = {drive:'Coche en el carril izquierdo: se conduce por la izquierda (Reino Unido, Irlanda, Australia, Japón…).', plate:'Matrícula trasera amarilla y delantera blanca: típico del Reino Unido. En Irlanda son blancas.', post:'Buzón rojo cilíndrico: en Irlanda los buzones son verdes.', speed:'Límite «30» sin «km/h»: en zonas urbanas británicas son 30 mph. En Irlanda y Australia las señales urbanas suelen marcar 50 km/h.', shop:'Rótulo en inglés: descarta Japón.'};
-  let found = [], hint = null, err = 0;
+  let found = [], err = 0, shown = null;
   const scene = () => `<svg class="scene" viewBox="0 0 640 360" role="img" aria-label="Escena urbana con pistas"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6ef"/><stop offset="1" stop-color="#d6e5fb"/></linearGradient></defs><rect width="640" height="360" fill="url(#sk)"/>
   <g fill="#a8553e"><rect x="0" y="70" width="210" height="140"/><rect x="430" y="60" width="210" height="150"/></g><g fill="#8a4532"><path d="M0 70l105-35 105 35z"/><path d="M430 60l105-35 105 35z"/></g>
   <g fill="#dbe8f7" stroke="#fff" stroke-width="3"><rect x="20" y="95" width="40" height="44"/><rect x="85" y="95" width="40" height="44"/><rect x="150" y="95" width="40" height="44"/><rect x="455" y="85" width="40" height="44"/><rect x="520" y="85" width="40" height="44"/><rect x="585" y="85" width="40" height="44"/></g>
-  <g data-c="shop"><rect x="440" y="150" width="190" height="34" fill="#1446c8"/><text x="535" y="172" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="14">BAKERY · FRESH BREAD</text></g>
+  <g data-c="shop"><rect x="430" y="140" width="210" height="54" fill="transparent"/><rect x="440" y="150" width="190" height="34" fill="#1446c8"/><text x="535" y="172" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="14">BAKERY · FRESH BREAD</text></g>
   <rect x="0" y="210" width="640" height="150" fill="#9aa3ad"/><path d="M200 210h240l200 150H0z" fill="#4b525b"/><g fill="#fff"><rect x="316" y="220" width="8" height="18"/><rect x="315" y="255" width="10" height="26"/><rect x="313" y="300" width="14" height="40"/></g>
   <g data-c="drive"><rect x="165" y="255" width="120" height="70" rx="12" fill="#2a5bd7"/><rect x="180" y="238" width="90" height="34" rx="8" fill="#1d3f99"/><rect x="186" y="243" width="78" height="22" rx="4" fill="#9fc1ef"/><rect x="170" y="275" width="20" height="12" rx="3" fill="#e53935"/><rect x="260" y="275" width="20" height="12" rx="3" fill="#e53935"/><rect x="168" y="320" width="22" height="14" rx="3" fill="#111"/><rect x="260" y="320" width="22" height="14" rx="3" fill="#111"/></g>
-  <g data-c="plate"><rect x="196" y="296" width="58" height="16" rx="2" fill="#f7d417" stroke="#222"/><text x="225" y="308.5" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#111">RX19 KTE</text></g>
+  <g data-c="plate"><rect x="180" y="284" width="90" height="40" fill="transparent"/><rect x="196" y="296" width="58" height="16" rx="2" fill="#f7d417" stroke="#222"/><text x="225" y="308.5" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#111">RX19 KTE</text></g>
   <g data-c="drive"><rect x="380" y="232" width="70" height="40" rx="8" fill="#e8e8e8"/><rect x="390" y="224" width="50" height="16" rx="5" fill="#bbb"/><circle cx="390" cy="256" r="5" fill="#fffbe0"/><circle cx="440" cy="256" r="5" fill="#fffbe0"/><rect x="402" y="260" width="26" height="8" fill="#fff" stroke="#222" stroke-width=".8"/></g>
-  <g data-c="post"><rect x="560" y="226" width="34" height="76" rx="6" fill="#d32020"/><path d="M558 230a19 14 0 0 1 38 0z" fill="#b51818"/><rect x="566" y="244" width="22" height="5" fill="#111"/><rect x="556" y="300" width="42" height="8" fill="#222"/></g>
+  <g data-c="post"><rect x="545" y="215" width="64" height="100" fill="transparent"/><rect x="560" y="226" width="34" height="76" rx="6" fill="#d32020"/><path d="M558 230a19 14 0 0 1 38 0z" fill="#b51818"/><rect x="566" y="244" width="22" height="5" fill="#111"/><rect x="556" y="300" width="42" height="8" fill="#222"/></g>
   <g data-c="speed"><rect x="98" y="200" width="6" height="110" fill="#666"/><circle cx="101" cy="190" r="26" fill="#fff" stroke="#d32020" stroke-width="7"/><text x="101" y="199" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="24" fill="#111">30</text></g></svg>`;
+  const HINT = {drive:'Fíjate en qué carril circulan los coches.', plate:'Mira el color de la matrícula trasera del coche azul.', post:'Busca un elemento de mobiliario urbano rojo.', speed:'Hay una señal de tráfico con un número.', shop:'Lee el rótulo de la tienda.'};
   const draw = () => {
-    openModal(gameHead('geo') + `<p>Pulsa los elementos de la imagen que ayudan a ubicarla. Pistas: <b>${found.length}/5</b></p>${scene()}<div>${found.map(k => `<div class="fb g">${CL[k]}</div>`).join('')}</div><div class="row"><button class="btn" id="hint">Dame una pista</button><button class="btn pri" id="ans" ${found.length >= 3 ? '' : 'disabled'}>${found.length >= 3 ? 'Responder' : 'Encuentra al menos 3 pistas'}</button></div>`);
-    if (hint) $$('[data-c="' + hint + '"]', MC).forEach(g => g.style.filter = 'drop-shadow(0 0 8px #f9b800) drop-shadow(0 0 4px #f9b800)');
-    $$('[data-c]', MC).forEach(g => { g.style.cursor = 'pointer'; g.onclick = () => { const c = g.dataset.c; if (!found.includes(c)) { found.push(c); if (hint === c) hint = null; answer(true); draw(); } }; });
-    $('#hint').onclick = () => { err++; hint = Object.keys(CL).find(k => !found.includes(k)) || null; draw(); };
+    openModal(gameHead('geo') + `<p>Pulsa los elementos de la imagen que ayudan a ubicarla. Pistas: <b id="gc">0/5</b></p>${scene()}<div id="gl"></div><div id="gh"></div><div class="row"><button class="btn" id="hint">Dame una pista</button><button class="btn pri" id="ans" disabled>Encuentra al menos 3 pistas</button></div>`);
+    const mark = c => {
+      if (found.includes(c)) return;
+      found.push(c); answer(true);
+      $$('[data-c="' + c + '"]', MC).forEach(x => { x.style.filter = ''; x.classList.add('found'); });
+      $('#gl').insertAdjacentHTML('beforeend', `<div class="fb g">${CL[c]}</div>`);
+      $('#gh').innerHTML = ''; $('#gc').textContent = found.length + '/5';
+      const ans = $('#ans'); ans.disabled = found.length < 3; ans.textContent = found.length < 3 ? 'Encuentra al menos 3 pistas' : 'Responder';
+      if (found.length === 5) $('#hint').disabled = true;
+    };
+    $$('[data-c]', MC).forEach(x => { x.setAttribute('role', 'button'); x.setAttribute('tabindex', '0'); x.onclick = () => mark(x.dataset.c); x.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mark(x.dataset.c); } }; });
+    $('#hint').onclick = () => {
+      const c = Object.keys(CL).find(k => !found.includes(k)); if (!c || c === shown) return;
+      shown = c; err++; $$('[data-c="' + c + '"]', MC).forEach(x => x.style.filter = 'drop-shadow(0 0 8px #f9b800) drop-shadow(0 0 4px #f9b800)');
+      $('#gh').innerHTML = `<div class="fb">Pista: ${HINT[c]} Está resaltado en la imagen.</div>`;
+    };
     $('#ans').onclick = ask;
   };
   const ask = () => {
@@ -1752,6 +1773,7 @@ GAME.kit = () => {
     ['De un correo quieres el ID GAIA de su cuenta de Google y sus reseñas de Google Maps.','HUELLA'],
     ['Un número de teléfono aparece dentro de la foto de un anuncio y necesitas el texto.','IMAGE']]).slice(0, 10);
   let n = 0, ok = 0, t = 100;
+  holdCele(true);
   const step = () => {
     stopTimer();
     if (n >= S0.length) return finishGame('kit', starsFromRatio(ok / S0.length), ok + ' de ' + S0.length + '. Elegir bien la herramienta ahorra horas de investigación.');
@@ -1788,9 +1810,10 @@ GAME.kitcase = () => runSteps('kitcase', {
 GAME.blitz = () => {
   const pool = shuffle(LEVELS.flatMap((L, i) => unlocked(i) ? L.quiz : []));
   let n = 0, score = 0, streak = 0, ok = 0, time = 60, running = true;
+  holdCele(true);
   const mult = () => Math.min(4, 1 + Math.floor(streak / 3));
   const end = () => {
-    running = false; stopTimer();
+    running = false; stopTimer(); holdCele(false);
     const d = today(); d.c.blitzRuns = (d.c.blitzRuns || 0) + 1; track('blitz');
     S.blitz = S.blitz.concat({s:score, d:dayKey().split('-').reverse().join('/')}).sort((a, b) => b.s - a.s).slice(0, 5);
     const rec = S.blitz[0].s === score && score > 0, xp = d.c.blitzRuns <= 3 ? Math.min(60, score * 2) : 0;
@@ -1806,7 +1829,7 @@ GAME.blitz = () => {
     $$('.opt', MC).forEach(b => b.onclick = () => {
       const good = +b.dataset.i === a; answer(good);
       if (good) { streak++; ok++; score += mult(); b.classList.add('ok'); } else { streak = 0; time -= 5; b.classList.add('ko'); }
-      $$('.opt', MC).forEach(x => x.disabled = true); n++; setTimeout(step, good ? 250 : 650);
+      $$('.opt', MC).forEach(x => x.disabled = true); n++; setTimeout(() => { if (running && MODAL.classList.contains('open')) step(); }, good ? 250 : 650);
     });
   };
   step();
