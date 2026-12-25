@@ -377,7 +377,7 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
 const LEVELS = [
 /* ---------------------------------------------------------------- 1 */
 { name:'Fundamentos', short:'Fundamentos', role:'Principiante',
-  desc:'Qué es (y qué no es) OSINT, cómo se formula un requerimiento, el marco legal y cómo montar un puesto de investigación seguro.',
+  desc:'Qué es (y qué no es) OSINT, cómo se formula una pregunta de investigación, el marco legal y cómo montar un puesto de investigación seguro.',
   games:['ciclo','entorno','etica'], links:['l:2-0','l:3-0','g:entorno'],
   lessons:[
   ['Qué es OSINT y qué no es',`
@@ -387,13 +387,13 @@ const LEVELS = [
 <tr><td>Responder a una pregunta concreta con fuentes abiertas</td><td>Acumular capturas sin objetivo</td></tr>
 <tr><td>Contrastar y documentar cada dato</td><td>Dar por bueno el primer resultado</td></tr>
 <tr><td>Usar medios lícitos y proporcionados</td><td>Acceder a cuentas, saltarse contraseñas o comprar datos robados</td></tr></table>
-<p>En una investigación, OSINT suele ser el primer paso: es rápido, barato y orienta el resto de diligencias.</p>`,['l:0-1','t:OSINT','l:6-0']],
+<p>En una investigación, OSINT suele ser el primer paso: es rápido, barato y orienta el resto de la investigación.</p>`,['l:0-1','t:OSINT','l:6-0']],
 
-  ['El requerimiento: la pregunta manda',`
+  ['La pregunta de investigación: la pregunta manda',`
 <p>Toda investigación empieza por una pregunta clara. Sin ella, la búsqueda se convierte en un pozo sin fondo.</p>
-<table><tr><th>Mal requerimiento</th><th>Buen requerimiento</th></tr>
+<table><tr><th>Mala pregunta</th><th>Buena pregunta</th></tr>
 <tr><td>«Averigua todo sobre n3bulosa_77»</td><td>«¿Hay indicios de que la cuenta n3bulosa_77 venda piezas de moto en otras plataformas desde enero de 2026? Plazo: 48 h»</td></tr></table>
-<p>Un buen requerimiento fija <b>qué</b> se quiere saber, el <b>alcance</b> (personas, plataformas, fechas) y el <b>plazo</b>.</p>
+<p>Una buena pregunta fija <b>qué</b> se quiere saber, el <b>alcance</b> (personas, plataformas, fechas) y el <b>plazo</b>.</p>
 <p><b>El ciclo de inteligencia</b>: dirección y planificación → obtención → procesamiento → análisis y producción → difusión → retroalimentación. Cada respuesta genera nuevas preguntas y el ciclo vuelve a empezar.</p>`,['g:ciclo','t:Requerimiento','l:6-3']],
 
   ['Marco legal y ética',`
@@ -401,7 +401,7 @@ const LEVELS = [
 <ul><li><b>Nunca es OSINT</b> entrar en una cuenta con credenciales ajenas o filtradas ni saltarse medidas de seguridad: puede ser delito (art. 197 bis del Código Penal).</li>
 <li>En investigación policial, actuar con <b>identidad supuesta en canales cerrados</b> de comunicación exige autorización judicial (agente encubierto informático, art. 282 bis LECrim).</li>
 <li>Observar contenido público no es lo mismo que interactuar: seguir, escribir o unirse a grupos cambia la naturaleza de la actuación.</li></ul>
-<div class="note warn">Ante la duda sobre si una técnica es admisible, consulta el protocolo de tu unidad o al instructor antes de usarla. Una prueba mal obtenida puede invalidar el caso.</div>`,['g:etica','l:0-3','t:OPSEC']],
+<div class="note warn">Ante la duda sobre si una técnica es admisible, consulta el protocolo de tu organización o al instructor antes de usarla. Una prueba mal obtenida puede invalidar el caso.</div>`,['g:etica','l:0-3','t:OPSEC']],
 
   ['OPSEC: tu puesto de investigación',`
 <p>El investigado no debe saber que le investigas. Cada visita, clic o sesión iniciada deja rastro.</p>
@@ -414,7 +414,7 @@ const LEVELS = [
 <p>Las plataformas sugieren contactos («personas que quizá conozcas») a partir de agendas, ubicaciones y visitas: un descuido puede ponerte en la pantalla del investigado.</p>`,['g:entorno','l:3-4','t:Sock puppet']]],
   quiz:[
   ['¿Qué convierte un conjunto de datos en inteligencia?',['Que sean muchos','Que se evalúen y analicen para responder a una pregunta concreta','Que procedan de redes sociales','Que sean difíciles de encontrar'],1,'La inteligencia responde a un requerimiento y sirve para decidir.'],
-  ['¿Cuál es el mejor requerimiento?',['«Busca todo sobre esta persona»','«¿Vende la cuenta X piezas en otras plataformas desde enero de 2026? Plazo 48 h»','«Mira sus redes»','«Haz capturas de todo»'],1,'Pregunta concreta, alcance y plazo.'],
+  ['¿Cuál es la mejor pregunta de investigación?',['«Busca todo sobre esta persona»','«¿Vende la cuenta X piezas en otras plataformas desde enero de 2026? Plazo 48 h»','«Mira sus redes»','«Haz capturas de todo»'],1,'Pregunta concreta, alcance y plazo.'],
   ['Encuentras la contraseña del investigado en una filtración. ¿Puedes usarla para entrar en su correo?',['Sí, la información es pública','No: sería acceso ilícito y la prueba quedaría contaminada','Sí, si es solo para mirar','Sí, si no cambias nada'],1,'Art. 197 bis CP. OSINT usa solo medios lícitos.'],
   ['Necesitas ver un perfil que solo muestra contenido con sesión iniciada. ¿Qué haces?',['Entras con tu cuenta personal un momento','Usas la cuenta de investigación desde el entorno separado, sin interactuar','Le pides acceso al investigado','Lo dejas'],1,'Cuenta de investigación, entorno separado y cero interacción.'],
   ['Un enlace acortado aparece en el perfil investigado. Lo correcto es…',['Abrirlo desde el móvil personal','Expandirlo primero para ver el destino real, y abrirlo solo en el entorno de investigación','Reenviarlo a un compañero','Ignorarlo'],1,'Los acortadores pueden registrar tu IP y dispositivo.']]},
@@ -778,7 +778,7 @@ const LEVELS = [
 <p><b><a href="https://s3gad3.github.io/rastro-link/" target="_blank" rel="noopener">RASTRO LINK</a></b> convierte la investigación en un <b>grafo editable</b> de entidades (teléfonos, SIM, IMEI, personas, cuentas…), cada una con su ficha, fuente y fecha. Analiza la estructura, importa JSON/CSV y exporta a JSON, CSV, PNG, HTML y PDF, todo en local.</p>
 <p><b>Buenas prácticas con el kit:</b></p>
 <ul><li>Usa la <b>referencia de caso</b> en cada herramienta para que todo quede agrupado.</li>
-<li>Exporta con <b>SHA-256</b> y adjunta los informes y su hash a las diligencias.</li>
+<li>Exporta con <b>SHA-256</b> y adjunta los informes y su hash a la documentación del caso.</li>
 <li>Anota la herramienta, la versión y la fecha de cada consulta.</li>
 <li>Trata como indicio lo que es heurístico: detección de VPN, extracción automática de datos, geolocalización de IP.</li></ul>
 <div class="note"><b>Investigar · Pivotar · Contrastar · Documentar.</b></div>`,['g:kitcase','l:6-2','l:6-3']]],
@@ -885,7 +885,7 @@ const GLOSSARY = [
  ['Primera aparición','La publicación más antigua localizada de una imagen o vídeo.','l:5-0'],
  ['Punto de anclaje','Vínculo fuerte entre dos perfiles o datos: mismo ID, email o foto original.','l:3-4'],
  ['Reply-To','Dirección a la que irá la respuesta; si difiere del From, es una alerta.','l:4-0'],
- ['Requerimiento','Pregunta concreta, con alcance y plazo, que la investigación debe responder.','l:0-1'],
+ ['Pregunta de investigación','Pregunta concreta, con alcance y plazo, que la investigación debe responder.','l:0-1'],
  ['SOCMINT','Inteligencia de redes sociales.','l:2-0'],
  ['Sock puppet','Cuenta de investigación con identidad ficticia, usada solo para observar.','l:0-3'],
  ['Kit RASTRO','Herramientas OSINT propias de S3GAD3: apps web de pivote y extensiones de navegador.','l:7-0'],
@@ -1304,7 +1304,7 @@ function renderGames() {
 
 function renderAchievements(ri, passed) {
   const nx = RANKS[ri + 1], pct = nx ? Math.round((S.xp - RANKS[ri][1]) / (nx[1] - RANKS[ri][1]) * 100) : 100;
-  $('#cred').innerHTML = `<div class="cred"><div class="cred-id"><div class="cm" style="--glow:${TIERS[RANK_TIER[ri]][1]}">${medalSVG('', RANK_TIER[ri], ri + 1)}</div><div><div class="kick">CREDENCIAL DE AGENTE</div><input type="text" id="alias" class="alias" value="${esc(S.alias)}" placeholder="Tu alias de agente" maxlength="32" aria-label="Alias de agente"><h3>${RANKS[ri][0]}</h3><div class="pb"><i style="width:${pct}%"></i></div><p class="mut small">${S.xp} XP${nx ? ' · ' + (nx[1] - S.xp) + ' para ' + nx[0] : ' · rango máximo'}</p>
+  $('#cred').innerHTML = `<div class="cred"><div class="cred-id"><div class="cm" style="--glow:${TIERS[RANK_TIER[ri]][1]}">${medalSVG('', RANK_TIER[ri], ri + 1)}</div><div><div class="kick">CREDENCIAL DE INVESTIGADOR</div><input type="text" id="alias" class="alias" value="${esc(S.alias)}" placeholder="Tu alias" maxlength="32" aria-label="Alias"><h3>${RANKS[ri][0]}</h3><div class="pb"><i style="width:${pct}%"></i></div><p class="mut small">${S.xp} XP${nx ? ' · ' + (nx[1] - S.xp) + ' para ' + nx[0] : ' · rango máximo'}</p>
    <div class="cred-stats"><span><b>${totalStars()}</b> estrellas</span><span><b>${S.badges.length}</b> insignias</span><span><b>${streakDays()}</b> días de racha</span><span><b>${S.topCombo}</b> mejor combo</span><span><b>${S.blitz[0] ? S.blitz[0].s : 0}</b> récord relámpago</span></div></div></div>
    <div class="spec"><div class="kick">ESPECIALIDADES</div>${LEVELS.map((L, i) => { const p = levelProgress(i); return `<a class="sp" href="#nivel-${i + 1}"><span>${S.claimed['dom-' + i] ? '♛ ' : ''}${L.short}</span><div class="pb"><i style="width:${p}%"></i></div><b>${p}%</b></a>`; }).join('')}</div></div>`;
   $('#ladder').innerHTML = RANKS.map((r, i) => `<div class="step ${i <= ri ? 'got' : ''} ${i === ri ? 'cur' : ''}"><span class="ri">${i + 1}</span><b>${r[0]}</b><span class="rx">${r[1]} XP</span></div>`).join('') +
@@ -1447,7 +1447,7 @@ GAME.ciclo = () => {
     $$('[data-i]', MC).forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
       if (i === pos) { pos++; answer(true); if (pos === 6) return finishGame('ciclo', lives, 'Dirección, obtención, procesamiento, análisis, difusión y retroalimentación. Es un ciclo: cada respuesta abre nuevas preguntas.'); draw(true); }
-      else { lives--; answer(false); b.classList.add('shake'); if (!lives) return finishGame('ciclo', 0, 'Repasa la lección «El requerimiento: la pregunta manda» y vuelve a intentarlo.'); $$('[data-i]', MC).forEach(el => el.disabled = true); transitionTimer = setTimeout(() => draw(true), 350); }
+      else { lives--; answer(false); b.classList.add('shake'); if (!lives) return finishGame('ciclo', 0, 'Repasa la lección «La pregunta de investigación: la pregunta manda» y vuelve a intentarlo.'); $$('[data-i]', MC).forEach(el => el.disabled = true); transitionTimer = setTimeout(() => draw(true), 350); }
     });
   };
   draw();
