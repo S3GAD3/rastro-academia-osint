@@ -318,6 +318,11 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
     <div class="missions" id="missions"></div>
     <div><h2>Tu próxima pista</h2><div class="trio stack" id="trio" style="margin-top:16px"></div></div>
   </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Itinerarios por rol</h2>
+    <p class="lead">Tres rutas que ordenan lecciones, prácticas y casos según tu perfil. Sigue los pasos en orden o salta al que necesites; tu progreso se marca solo.</p>
+    <div class="trio" id="itinerarios" style="margin-top:16px"></div>
+  </div></div>
   <div class="band alt"><div class="wrap">
     <h2>Mapa de operaciones</h2>
     <p class="lead">Abre cualquier nivel para leer sus lecciones. Las tarjetas indican qué examen habilita cada grupo de retos. El Kit RASTRO se abre al aprobar el nivel 2.</p>
@@ -1284,10 +1289,28 @@ function refresh() {
   if (view === 'logros') renderAchievements(ri, passed);
 }
 
+
+/* ---------- itinerarios por rol ---------- */
+const ITINERARIOS = [
+ {t:'Empiezo de cero', d:'Fundamentos, búsqueda y tu primer caso completo.', pasos:['l:0-0','g:ciclo','g:entorno','q:0','l:1-0','g:dork','q:1','g:kit','g:casoestafa']},
+ {t:'Fraude y estafas', d:'Phishing, banca, compraventa, CEO e inversión: el cibercrimen de cada día.', pasos:['l:4-0','g:header','g:phone','g:casophishing','g:casohijo','g:casoestafa','g:casoceo','g:casoinversion']},
+ {t:'Delitos contra las personas', d:'Proteger a la víctima, preservar e identificar cuentas, con enfoque seguro.', pasos:['l:0-0','g:etica','g:ficha','g:perfil','g:casosextorsion','g:casogrooming']}
+];
+const pasoHecho = r => r[0]==='l' ? !!S.seen[r.slice(2)] : r[0]==='q' ? !!S.pass[+r.slice(2)] : (S.stars[r.slice(2)]||0) > 0;
+const pasoTitulo = r => r[0]==='l' ? 'Lección · ' + lessonOf(r)[0] : r[0]==='q' ? 'Examen · Nivel ' + (+r.slice(2)+1) : GAMES[r.slice(2)].t;
+function itinerariosHTML(){
+  return ITINERARIOS.map(it => {
+    const hechos = it.pasos.filter(pasoHecho).length;
+    const pct = Math.round(hechos / it.pasos.length * 100);
+    return `<div class="mis"><div class="kick">ITINERARIO · ${hechos}/${it.pasos.length}</div><h3>${it.t}</h3><p>${it.d}</p><div class="pb"><i style="width:${pct}%"></i></div><div class="rel" style="margin-top:12px">${it.pasos.map(r => `<button class="rc" data-go="${r}">${pasoHecho(r) ? '✓ ' : ''}${pasoTitulo(r)}</button>`).join('')}</div></div>`;
+  }).join('');
+}
+
 function renderHome(passed) {
   $('#sLv').textContent = passed + '/' + LEVELS.length; $('#sXp').textContent = S.xp;
   $('#sSt').textContent = totalStars() + '/' + Object.keys(GAMES).length * 3; $('#sBd').textContent = S.badges.length + '/' + Object.keys(BADGES).length;
   $('#missions').innerHTML = missionsHTML();
+  $('#itinerarios').innerHTML = itinerariosHTML();
   $('#map').innerHTML = mapSVG();
   $('#levelJump').innerHTML = '<option value="">Selecciona un nivel…</option>' + LEVELS.map((l,i) => `<option value="${i+1}">${i+1}. ${l.short} · ${S.pass[i]?'Superado':unlocked(i)?'Retos abiertos':'Lectura'}</option>`).join('');
   $('#goNext').textContent = S.xp ? 'Continuar mi misión' : 'Empezar mi misión';
