@@ -1,6 +1,6 @@
 # RASTRO · Academia OSINT
 
-Formación gratuita en español sobre investigación en fuentes abiertas (OSINT) y ciberinteligencia: lecciones cortas, exámenes y prácticas con casos ficticios. A diciembre de 2026 tiene 8 niveles, 22 prácticas y 8 rangos.
+Formación gratuita en español sobre investigación en fuentes abiertas (OSINT) y ciberinteligencia: lecciones cortas, exámenes y prácticas con casos ficticios. A diciembre de 2026 tiene 8 niveles, 29 prácticas y 8 rangos.
 
 No requiere registro: el progreso se guarda en el almacenamiento local del propio navegador. La página carga sus tipografías desde Google Fonts.
 

@@ -331,7 +331,7 @@ footer h4{color:var(--gold);margin-bottom:8px;font-size:16px}footer ul{padding-l
 <section class="view" id="v-juegos"><div class="band circ"><div class="wrap">
   <div class="crumb"><a href="#inicio">Mapa</a> › Sala de entrenamiento</div>
   <h2 style="margin-top:8px">Sala de entrenamiento</h2>
-  <p class="lead">Veintidós prácticas con hasta tres estrellas cada una y una contrarreloj. Repite para mejorar tu marca: la XP crece con tus estrellas.</p>
+  <p class="lead">Veintinueve prácticas con hasta tres estrellas cada una y una contrarreloj. Repite para mejorar tu marca: la XP crece con tus estrellas.</p>
   <div id="blitzCard"></div>
   <div class="filt" id="filt"></div>
   <div class="games" id="games"></div>
@@ -737,7 +737,7 @@ const LEVELS = [
 /* ---------------------------------------------------------------- 8 */
 { name:'Kit RASTRO', short:'Kit RASTRO', role:'Operador RASTRO', req:1, kit:true,
   desc:'Las herramientas propias de RASTRO: apps web de pivote por tipo de dato y extensiones de navegador para SOCMINT, preservación, web y pagos.',
-  games:['kit','kitcase'], links:['l:2-3','l:4-6','g:xsim'],
+  games:['kit','kitcase','casoestafa','casophishing','casohijo','casoceo','casoinversion','casosextorsion','casogrooming'], links:['l:2-3','l:4-6','g:xsim'],
   lessons:[
   ['El ecosistema RASTRO',`
 <p><b>RASTRO</b> es el kit de herramientas OSINT propio de S3GAD3: <b>apps web de pivote</b> y <b>extensiones para navegadores Chromium</b>, pensadas para la investigación de cibercrimen. Funcionan en el navegador, sin servidor propio ni claves de API, con referencia de caso y exportación de informes.</p>
@@ -814,7 +814,14 @@ const GAMES = {
   hecho:   {t:'¿Hecho o valoración?',    d:'Separa lo verificable de tu análisis.', lv:6, xp:50},
   viral:   {t:'Verifica el vídeo viral', d:'Caso completo de verificación paso a paso.', lv:6, xp:90},
   kit:     {t:'Arsenal RASTRO',          d:'Contrarreloj: elige la herramienta RASTRO adecuada para cada dato.', lv:7, xp:60},
-  kitcase: {t:'Operación Nebulosa',      d:'Caso integral con el Kit RASTRO: del teléfono al informe.', lv:7, xp:100, star:1}
+  kitcase: {t:'Operación Nebulosa',      d:'Caso integral con el Kit RASTRO: del teléfono al informe.', lv:7, xp:100, star:1},
+  casoestafa:{t:'Caso: la bici que nunca llegó', d:'Caso práctico completo de estafa en compraventa, capítulo a capítulo.', lv:7, xp:120, star:1},
+  casophishing:{t:'Caso: el SMS del banco', d:'Phishing y estafa bancaria paso a paso.', lv:7, xp:100, star:1},
+  casohijo:{t:'Caso: mamá, soy yo', d:'La estafa del hijo en apuros, capítulo a capítulo.', lv:7, xp:100, star:1},
+  casoceo:{t:'Caso: el correo del director', d:'Fraude del CEO en una pyme.', lv:7, xp:80, star:1},
+  casoinversion:{t:'Caso: beneficios diarios', d:'Falsa inversión y pig butchering.', lv:7, xp:80, star:1},
+  casosextorsion:{t:'Caso: no pagues', d:'Sextorsión: proteger, preservar y reportar.', lv:7, xp:80, star:1},
+  casogrooming:{t:'Caso: el jugador amable', d:'Grooming: proteger al menor e identificar cuentas.', lv:7, xp:80, star:1}
 };
 
 /* ---------------- insignias ---------------- */
@@ -843,6 +850,13 @@ const BADGES = {
   estrellas:  {n:'Constelación',         d:'Reúne 40 estrellas.',                       t:'elite',  go:'v:juegos'},
   kit:        {n:'Arsenal completo',     d:'Tres estrellas en Arsenal RASTRO.',          t:'oro',    go:'g:kit'},
   kitcase:    {n:'Operador RASTRO',      d:'Tres estrellas en Operación Nebulosa.',     t:'elite',  go:'g:kitcase'},
+  casoestafa: {n:'Caso cerrado',         d:'Tres estrellas en el caso de compraventa.', t:'elite', go:'g:casoestafa'},
+  casophishing:{n:'No picaste',           d:'Tres estrellas en el caso de phishing bancario.', t:'elite', go:'g:casophishing'},
+  casohijo:   {n:'Verifica siempre',     d:'Tres estrellas en el caso del hijo en apuros.', t:'elite', go:'g:casohijo'},
+  casoceo:    {n:'Freno al CEO falso',   d:'Tres estrellas en el caso del fraude del CEO.', t:'oro', go:'g:casoceo'},
+  casoinversion:{n:'Chiringuito cazado', d:'Tres estrellas en el caso de falsa inversión.', t:'oro', go:'g:casoinversion'},
+  casosextorsion:{n:'Sin pagar',          d:'Tres estrellas en el caso de sextorsión.', t:'oro', go:'g:casosextorsion'},
+  casogrooming:{n:'Menor protegido',     d:'Tres estrellas en el caso de grooming.', t:'oro', go:'g:casogrooming'},
   relampago:  {n:'Relámpago',            d:'15 puntos en una Operación relámpago.',     t:'plata',  go:'x:'},
   tormenta:   {n:'Tormenta perfecta',    d:'35 puntos en una Operación relámpago.',     t:'elite',  go:'x:'},
   lector:     {n:'Biblioteca completa',  d:'Lee todas las lecciones.',                  t:'oro',    go:'v:inicio'},
@@ -1892,6 +1906,180 @@ GAME.kitcase = () => runSteps('kitcase', {
     ['¿Cómo cierras?',[['Con capturas sueltas en una carpeta','Sin estructura ni trazabilidad.'],['Publicando el alias en redes para alertar','Ilegal y contraproducente.'],['RASTRO · LINK: grafo con fuentes y fechas, e informe con hashes y valoración prudente']],2,['c'],[['cap','c'],['s2','c'],['pay','c']],'Informe listo: hechos con fuente, vínculos fuertes y débiles diferenciados, y conclusión probabilística.']],
   end: err => (err ? err + ' paso(s) en falso. ' : 'Operación impecable. ') + 'Investigar, pivotar, contrastar y documentar: el Kit RASTRO cubre cada paso.'
 });
+
+
+
+/* ================= CASOS PRÁCTICOS · motor reutilizable =================
+   Cada caso es solo datos: capítulos con decisión, pista e informe modelo.
+   Añadir un caso nuevo = añadir una entrada en CASES y en GAMES. */
+const CASES = {
+casoestafa:{informe:'<b>Hechos:</b> pago de 420 € por bicicleta no entregada; perfil eliminado tras el pago.<br><b>Consultas:</b> preservación con hash; IBAN con FININT y aviso bancario urgente; teléfono en todos sus formatos con PHONE; foto inversa con IMAGE; ID fijado con SOCIAL ID.<br><b>Conclusión:</b> es muy probable un patrón de estafa en compraventa con foto robada y cuenta receptora interpuesta. La identidad requiere vía legal.',
+ capitulos:[
+  {cap:'Capítulo 1 · La denuncia',txt:'Lucía (ficticia) compró una bicicleta por 420 € en una plataforma de compraventa. Pagó por transferencia a «bicis.norte_88», que le pasó el teléfono <b>+34 600 123 456</b> y un IBAN español. La bici nunca llegó y el perfil ya no existe. Todo el caso es ficticio.',q:'El perfil ha desaparecido. ¿Qué haces primero?',pista:'Piensa qué puede desaparecer en la próxima hora.',a:0,opts:[
+   ['Preservar lo que queda: conversación, anuncio capturado, justificante y cronología, con hash','Bien. Lo primero es fijar la evidencia antes de que se pierda más.'],
+   ['Buscar el teléfono en Google a ver qué sale','En la historia, mientras buscabas, la plataforma borra la conversación por inactividad. Primero se preserva; consultar viene después.'],
+   ['Escribir al vendedor desde tu cuenta personal','Le avisas y te expones. Nada de interactuar sin protocolo.']]},
+  {cap:'Capítulo 2 · El dinero',txt:'Tienes el IBAN destino y el justificante. Lucía pagó hace 6 horas.',q:'¿Qué movimiento es urgente y cuál es de investigación?',pista:'El dinero se mueve rápido; la identidad, despacio.',a:1,opts:[
+   ['Solo investigar: ya es tarde para el dinero','Seis horas no es tarde necesariamente. Avisar cuanto antes aumenta las opciones de retrocesión.'],
+   ['Avisar ya al banco por canal oficial pidiendo retrocesión urgente, y analizar el IBAN con RASTRO FININT','Exacto: cortar el daño primero, investigar en paralelo. Sin prometer que se recupere.'],
+   ['Publicar el IBAN en redes para alertar','Difundir datos bancarios ajenos crea un problema nuevo y no recupera nada.']]},
+  {cap:'Capítulo 3 · El teléfono',txt:'El número +34 600 123 456 aparece en la conversación. Quieres saber si se ha usado en más anuncios.',q:'¿Cómo lo consultas?',pista:'Un número se escribe de muchas maneras.',a:1,opts:[
+   ['Llamas para ver quién contesta','Interactúas y le avisas.'],
+   ['RASTRO PHONE: normalizarlo y buscarlo en todos sus formatos, sin contactar','Correcto. Y apuntas cada resultado con fecha y URL.'],
+   ['Lo buscas solo tal cual, con espacios','Te perderías los formatos sin espacios, con +34 o con guiones.']]},
+  {cap:'Capítulo 4 · La foto',txt:'PHONE encuentra otro anuncio con el mismo número y una foto de bicicleta idéntica, en otra ciudad.',q:'¿Qué te dice esa foto y cómo lo compruebas?',pista:'¿De quién era la foto antes?',a:1,opts:[
+   ['Nada: las bicis se parecen','La misma foto en dos ciudades es una señal clásica de anuncio falso.'],
+   ['Búsqueda inversa con RASTRO IMAGE: si la foto es robada, el patrón se repite','Eso es. Foto robada + precio gancho + pago fuera de plataforma: el triángulo de la estafa de compraventa.'],
+   ['Escribes al segundo anuncio preguntando','Otra vez interactuar sin necesidad.']]},
+  {cap:'Capítulo 5 · El alias',txt:'El alias «bicis.norte_88» puede existir en otras plataformas. Si cambia de nombre, lo pierdes.',q:'¿Qué fijas antes de seguir?',pista:'Lo permanente no es el nombre.',a:0,opts:[
+   ['Su ID numérico con RASTRO SOCIAL ID y su presencia con HUELLA, sin seguirle ni escribirle','Perfecto: el alias cambia, el ID no.'],
+   ['Le sigues con la cuenta de investigación','Seguir es interactuar y puede alertarle.'],
+   ['Esperas a tener más datos','Cuando vuelvas, puede llamarse de otra manera.']]},
+  {cap:'Capítulo 6 · Lo que no hay',txt:'Tienes patrón, dos anuncios, teléfono, IBAN y foto robada. Lucía pregunta: «¿Ya sabéis quién es?»',q:'¿Qué respondes con honestidad?',pista:'Separa lo que sabes de lo que sospechas.',a:1,opts:[
+   ['«Sí, es el titular de la cuenta.»','No lo sabes: la cuenta puede ser de una mula. Afirmarlo sería inventar.'],
+   ['«Tenemos el patrón y los identificadores; la identidad tras el IBAN y el teléfono requiere vía legal.»','Exacto. Fuentes abiertas llegan hasta ahí; el resto es requerimiento formal.'],
+   ['«Paga a un recuperador de internet.»','Los «recuperadores» son la segunda estafa habitual.']]},
+  {cap:'Capítulo 7 · El informe',txt:'Toca cerrar el caso y entregar el informe.',q:'¿Qué contiene un buen cierre?',pista:'Que otro pueda comprobarlo.',a:1,opts:[
+   ['Capturas sueltas en una carpeta','Sin cronología ni hashes, nadie puede verificar tu trabajo.'],
+   ['Cronología, consultas con fecha y URL, evidencias con hash, resultados negativos y conclusiones con nivel de confianza','Eso es un informe: otro investigador puede rehacer tu camino.'],
+   ['Solo la conclusión, que es lo importante','Sin el camino, la conclusión es una opinión.']]}]},
+casophishing:{informe:'<b>Hechos:</b> SMS y llamada suplantando al banco; código OTP facilitado y cargo no reconocido.<br><b>Consultas:</b> cabeceras con HEADER, dominio con DOMAIN, remitente con PHONE (posible spoofing: el número mostrado no prueba el origen), IBAN destino con FININT.<br><b>Conclusión:</b> es muy probable una campaña de phishing con dominio parecido al oficial. Identidad y titularidad requieren vía legal.',
+ capitulos:[
+  {cap:'Capítulo 1 · El SMS',txt:'Marcos (ficticio) recibe un SMS de «su banco»: cargo sospechoso, enlace para cancelarlo. Entra, mete sus claves y el código que le llega por SMS. Al rato, un cargo de 900 € que no reconoce.',q:'¿Qué preservas primero?',pista:'El mensaje es la escena.',a:0,opts:[
+   ['El SMS completo con remitente y enlace sin volver a abrirlo, la cronología y el cargo, con hash','Bien: remitente, enlace y horas son la materia prima. Ojo: el remitente puede estar suplantado (spoofing), incluso mostrar el nombre o el número oficial del banco; se preserva como dato, pero no prueba el origen.'],
+   ['Borras el SMS para que no le pase a nadie','Acabas de destruir la mejor evidencia.'],
+   ['Vuelves a entrar en el enlace a ver qué pasa','Desde tu equipo principal, nunca.'] ]},
+  {cap:'Capítulo 2 · Cortar el daño',txt:'El cargo es de hace 40 minutos.',q:'¿Qué va antes que investigar?',pista:'Primero que no siga saliendo dinero.',a:1,opts:[
+   ['Investigar el dominio con calma','Mientras tanto pueden salir más cargos.'],
+   ['Avisar al banco por el teléfono oficial de la tarjeta: bloquear, retrocesión urgente y cambiar claves desde canal oficial','Exacto. Y sin prometer recuperación.'],
+   ['Llamar al número del SMS a reclamar','Ese número puede estar suplantado (spoofing): en estas estafas la llamada o el SMS suelen mostrar incluso el número oficial del banco. El número que se ve no prueba quién llama; la verificación es colgar y llamar tú al número oficial de la tarjeta o la web.']]},
+  {cap:'Capítulo 3 · El enlace',txt:'El enlace lleva a «banco-seguro.example», parecido al dominio real del banco.',q:'¿Cómo lo analizas sin entrar?',pista:'El dominio habla sin visitarlo.',a:0,opts:[
+   ['RASTRO DOMAIN: registro, antigüedad, certificado y alojamiento; y HEADER si hay correo','Correcto: dominio recién creado y certificado reciente es el patrón típico.'],
+   ['Entras y metes datos falsos a ver qué hace','Interactuar con la infraestructura del estafador sin protocolo.'],
+   ['Lo ignoras: total, ya está bloqueado','Ese dominio seguirá pescando a otros; documentarlo permite reportarlo.']]},
+  {cap:'Capítulo 4 · Reportar',txt:'Ya preservaste todo y el dominio está documentado.',q:'¿A quién avisas y cuándo?',pista:'Reportar después de preservar, no antes.',a:1,opts:[
+   ['A nadie, no es tu problema','Reportar protege a las siguientes víctimas.'],
+   ['A navegadores, registrador, alojamiento y entidad suplantada, con la evidencia preservada','Eso es: cada reporte con fecha y referencia.'],
+   ['Lo publicas en redes con el enlace activo','Alguien hará clic.']]},
+  {cap:'Capítulo 5 · El cierre',txt:'Marcos pregunta si se sabrá quién fue.',q:'¿Qué le dices?',pista:'Honestidad sobre los límites.',a:1,opts:[
+   ['«Seguro que cae.»','Prometer lo que no depende de ti.'],
+   ['«Tenemos dominio, remitente e IBAN destino documentados; la identidad requiere vía legal.»','Exacto, y el informe lo deja todo verificable.'],
+   ['«Contrata un recuperador.»','Segunda estafa al canto.']]}]},
+casohijo:{informe:'<b>Hechos:</b> mensajes de WhatsApp suplantando a la hija; transferencia de 650 € a cuenta desconocida.<br><b>Consultas:</b> número con PHONE, foto de perfil con IMAGE, IBAN con FININT, aviso bancario urgente.<br><b>Conclusión:</b> es muy probable la estafa del hijo en apuros con cuenta mula. Identidad por vía legal.',
+ capitulos:[
+  {cap:'Capítulo 1 · El mensaje',txt:'Carmen (ficticia) recibe un WhatsApp de un número nuevo: «Mamá, soy yo, se me ha roto el móvil. Necesito 650 € urgentes para una factura». Transfiere. Una hora después su hija de verdad la llama desde su número de siempre.',q:'¿Qué preservas?',pista:'La conversación entera, tal cual.',a:0,opts:[
+   ['Conversación completa, número, foto de perfil, justificante y cronología, con hash','Bien. Y sin borrar nada aunque dé vergüenza: le pasa a mucha gente.'],
+   ['Borras el chat para olvidarlo','Sin chat no hay caso.'],
+   ['Sigues hablando para sacarle datos','Interactuar sin protocolo; y ya sabe que pagas.']]},
+  {cap:'Capítulo 2 · El dinero',txt:'La transferencia salió hace una hora a un IBAN español.',q:'¿Primer movimiento?',pista:'Como en el caso de la bici.',a:1,opts:[
+   ['Esperar a ver si vuelve','No volverá solo.'],
+   ['Banco por canal oficial: retrocesión urgente; y FININT sobre el IBAN destino','Exacto: cortar e investigar en paralelo.'],
+   ['Transferir 1 € con un mensaje pidiendo que lo devuelva','Regalas otro euro y le avisas.']]},
+  {cap:'Capítulo 3 · El número',txt:'El número nuevo no es el de su hija. La foto de perfil sí es una foto suya, sacada de redes.',q:'¿Qué consultas sin contactar?',pista:'Número y foto cuentan cosas distintas.',a:0,opts:[
+   ['PHONE para el número en todos sus formatos e IMAGE para el origen de la foto','Correcto: foto robada de un perfil público es el patrón.'],
+   ['Llamas al número haciéndote pasar por otra madre','Interactuar y alertar.'],
+   ['Nada: total, era mentira','Ese número estará estafando a otra familia hoy.']]},
+  {cap:'Capítulo 4 · La lección',txt:'Carmen dice: «Es que sonaba exactamente como ella».',q:'¿Qué verificación habría parado la estafa?',pista:'Un canal que el estafador no controla.',a:1,opts:[
+   ['Preguntarle por WhatsApp si es ella de verdad','Te responderá que sí, claro.'],
+   ['Llamar al número de siempre o pedir una nota de voz / palabra clave familiar','Eso es: verificar por canal alternativo antes de pagar, siempre.'],
+   ['Pedirle una foto con un papel','Puede generarla o reutilizarla; el canal alternativo es más sólido.']]},
+  {cap:'Capítulo 5 · Cierre',txt:'Informe y despedida del caso.',q:'¿Qué dejas documentado?',pista:'Que sirva para el siguiente caso igual.',a:1,opts:[
+   ['Solo el justificante','Poco para comparar patrones.'],
+   ['Cronología, número, foto, IBAN, consultas con fecha y la verificación que faltó','Con eso, el patrón se reconoce la próxima vez.'],
+   ['El nombre de la titular de la cuenta como autora','Puede ser una mula; no afirmes lo que no sabes.']]}]},
+casoceo:{informe:'<b>Hechos:</b> correo suplantando a dirección pidiendo pago urgente y secreto a cuenta nueva.<br><b>Consultas:</b> cabeceras con HEADER, dominio parecido con DOMAIN, IBAN con FININT.<br><b>Conclusión:</b> es muy probable fraude del CEO con dominio similar. Identidad por vía legal.',
+ capitulos:[
+  {cap:'Capítulo 1 · El correo',txt:'En una pyme ficticia, contabilidad recibe un correo del «director»: pago urgente y confidencial a un proveedor nuevo, sin comentarlo con nadie.',q:'¿Qué señales ves y qué preservas?',pista:'Urgencia + secreto + cuenta nueva.',a:0,opts:[
+   ['Preservar el correo con cabeceras completas y verificar por canal alternativo antes de pagar','Las tres señales juntas son el patrón del fraude del CEO.'],
+   ['Pagar: lo pide el director','Eso es exactamente lo que busca el estafador.'],
+   ['Responder al correo preguntando si es él','Responderá el estafador que sí.']]},
+  {cap:'Capítulo 2 · Las cabeceras',txt:'El remitente parece el dominio de la empresa, pero con una letra cambiada.',q:'¿Qué herramienta y qué miras?',pista:'El From se falsifica; la ruta, menos.',a:1,opts:[
+   ['Nada: si parece el dominio, es el dominio','Una letra cambiada es el truco más viejo.'],
+   ['RASTRO HEADER: SPF, DKIM, DMARC y dominio real de envío; DOMAIN para el registro del dominio parecido','Correcto: dominio registrado hace días, sin historial.'],
+   ['Reenviarlo a toda la empresa','Difundes el enlace o adjunto sin analizar.']]},
+  {cap:'Capítulo 3 · Si ya se pagó',txt:'En otra empresa ficticia sí pagaron 18.000 € ayer.',q:'¿Qué haces?',pista:'Lo mismo que en los casos anteriores, más rápido.',a:1,opts:[
+   ['Esperar al lunes','El dinero no espera.'],
+   ['Banco por canal oficial, retrocesión urgente, FININT al IBAN y preservar todo','Y revisar si hubo más correos del mismo dominio.'],
+   ['Despedir a contabilidad','Buscar culpables no recupera el dinero ni documenta el caso.']]}]},
+casoinversion:{informe:'<b>Hechos:</b> falsa plataforma de inversión; aportaciones crecientes y tasas para retirar.<br><b>Consultas:</b> dominio con DOMAIN, avisos CNMV, wallets y txid con FININT y exploradores.<br><b>Conclusión:</b> es muy probable pig butchering. Identidad y destino final requieren vía legal.',
+ capitulos:[
+  {cap:'Capítulo 1 · La plataforma',txt:'A Jorge (ficticio) le contactan por redes: inversión en cripto con beneficios diarios. La plataforma «inversion-segura.example» muestra ganancias crecientes. Aportó 500 €, luego 3.000 €.',q:'¿Qué compruebas primero?',pista:'¿Quién vigila a esa plataforma?',a:0,opts:[
+   ['Avisos de la CNMV de entidades no autorizadas y el dominio con RASTRO DOMAIN','Si está en la lista de chiringuito financiero, caso claro.'],
+   ['Aportar más para «desbloquear» beneficios','Es el mecanismo de la estafa.'],
+   ['Preguntar al asesor si es legal','Te dirá que sí, con un PDF falso.']]},
+  {cap:'Capítulo 2 · La retirada',txt:'Al intentar retirar, le piden 1.200 € de «tasas» por adelantado.',q:'¿Qué significa eso?',pista:'Pagar para cobrar: nunca.',a:1,opts:[
+   ['Un trámite normal','Ninguna plataforma legítima cobra así la retirada.'],
+   ['La señal definitiva de estafa: no pagar, preservar plataforma, wallets, txid y conversaciones','Y cortar el contacto tras preservar.'],
+   ['Negociar la tasa a la mitad','Seguirás pagando.']]},
+  {cap:'Capítulo 3 · El rastro cripto',txt:'Jorge envió cripto a dos wallets que le dieron.',q:'¿Qué documentas?',pista:'La cadena es pública; la identidad, no.',a:0,opts:[
+   ['Wallets, txid, fechas e importes con FININT y exploradores, sin prometer recuperarlos','La trazabilidad ayuda al informe y a la vía legal.'],
+   ['Contratar un recuperador de cripto','Segunda estafa habitual.'],
+   ['Nada: la cripto es anónima','Es seudónima y trazable; documentarla importa.']]}]},
+casosextorsion:{informe:'<b>Hechos:</b> amenaza de difundir material íntimo si no paga.<br><b>Actuación:</b> preservar sin difundir, no pagar, reporte en plataforma, retirada preventiva StopNCII/Take It Down, PHONE/FININT si procede.<br><b>Conclusión:</b> patrón de sextorsión; identidad por vía legal.',
+ capitulos:[
+  {cap:'Capítulo 1 · La amenaza',txt:'A una persona ficticia le amenazan con difundir material íntimo si no paga 300 € en cripto. Está aterrada y quiere borrar todo.',q:'¿Qué le dices primero?',pista:'Proteger a la víctima va antes que investigar.',a:0,opts:[
+   ['No pagues ni envíes más material; preserva conversación, perfil y amenazas sin difundir el material','Pagar no garantiza nada y suele pedir más.'],
+   ['Borra todo y bloquea sin guardar nada','Sin evidencia no hay reporte ni caso.'],
+   ['Paga rápido para que pare','El pago confirma que funciona y vuelve a pedir.']]},
+  {cap:'Capítulo 2 · Retirada preventiva',txt:'El material aún no se ha publicado, que se sepa.',q:'¿Qué recurso ayuda sin difundir el material?',pista:'Huella en el propio dispositivo.',a:1,opts:[
+   ['Subirlo a un foro a ver si alguien lo ha visto','Eso lo difunde tú.'],
+   ['StopNCII.org (adultos) o Take It Down (menores): crean la huella en el dispositivo y las plataformas bloquean su difusión','Exacto, sin que el material salga del equipo.'],
+   ['Esperar a que lo publique para denunciar','La prevención existe justo para esto.']]},
+  {cap:'Capítulo 3 · Identificar sin exponerse',txt:'Hay un perfil y un teléfono de contacto.',q:'¿Qué consultas?',pista:'Sin negociar en solitario.',a:0,opts:[
+   ['Reporte en la plataforma y PHONE/IMAGE solo sobre datos públicos del perfil; FININT si pagó','Y vía legal para la identidad.'],
+   ['Negociar por chat para ganar tiempo sin avisar a nadie','Negociar en solitario alarga el chantaje.'],
+   ['Publicar su perfil en redes','Puede ser otra víctima suplantada.']]}]},
+casogrooming:{informe:'<b>Hechos:</b> adulto contactando con un menor en un juego en línea, pidiendo pasar a otra app y secreto.<br><b>Actuación:</b> proteger al menor, preservar conversaciones, identificar cuentas (ID numérico), reporte y canales oficiales.<br><b>Conclusión:</b> patrón de grooming; identidad por vía legal.',
+ capitulos:[
+  {cap:'Capítulo 1 · Proteger primero',txt:'Una familia ficticia descubre que un adulto escribe a su hijo de 13 años en un juego: regalos, «eres muy maduro» y pedir pasar a otra app en secreto.',q:'¿Qué va primero?',pista:'El menor, siempre.',a:0,opts:[
+   ['Proteger al menor, preservar las conversaciones tal cual y no borrar nada','Y acudir a los canales oficiales de denuncia.'],
+   ['Borrar la cuenta del menor y olvidar','Se pierde la evidencia y el adulto buscará a otro.'],
+   ['Escribir al adulto haciéndote pasar por el menor','Nunca: ni contactar ni suplantar al menor.']]},
+  {cap:'Capítulo 2 · Identificar cuentas',txt:'Hay usuario, foto de perfil y un teléfono que le pasó.',q:'¿Qué fijas sin contactar?',pista:'Lo permanente, como en el caso de la bici.',a:1,opts:[
+   ['Le sigues para vigilarle','Interactuar alerta y no protege.'],
+   ['ID numérico con RASTRO SOCIAL ID, PHONE sobre el número y patrones de texto, todo documentado','Y reporte en la plataforma con la evidencia preservada.'],
+   ['Buscar su dirección en foros','Exponerte y datos no verificados.']]},
+  {cap:'Capítulo 3 · La línea roja',txt:'En la conversación hay referencias a material sexual de menores.',q:'¿Qué haces con eso?',pista:'Ni verlo ni tocarlo.',a:0,opts:[
+   ['No acceder, no descargar, no reenviar: conservar solo lo mínimo sin abrir el contenido y acudir de inmediato a los canales oficiales','Esa es la única actuación correcta.'],
+   ['Descargarlo como prueba','Descargar ese material es delito, también «como prueba».'],
+   ['Reenviarlo a un grupo para que lo identifiquen','Reenviarlo también es delito y revictimiza.']]}]}
+};
+
+function runCase(k) {
+  const C = CASES[k]; let n = 0, err = 0; const errores = [];
+  const draw = () => {
+    if (n >= C.capitulos.length) {
+      const stars = starsFromErrors(err, 0, 2);
+      openModal(gameHead(k,'INFORME DEL CASO') + `<div class="result">${starRow(stars,true)}
+      <p><b>Resumen:</b> ${C.capitulos.length - err} de ${C.capitulos.length} decisiones correctas a la primera.</p>
+      ${errores.length ? '<p class="mut">A repasar: ' + errores.join(' · ') + '</p>' : '<p>Sin errores. Caso impecable.</p>'}
+      <div class="panel" style="text-align:left"><div class="kick">INFORME MODELO (FICTICIO)</div>
+      <p>${C.informe}<br><b>Flujo completo:</b> <a href="https://s3gad3.github.io/rastro-osint/flujos.html" target="_blank" rel="noopener">flujos de cibercrimen del portal RASTRO</a>.</p></div>
+      <div class="row"><button class="btn" id="rg2">Repetir caso</button><button class="btn pri" id="fin">Recoger estrellas</button></div></div>`);
+      $('#rg2').onclick = () => runCase(k);
+      $('#fin').onclick = () => finishGame(k, stars, 'Caso cerrado: preservar, pivotar, contrastar e informar.');
+      return;
+    }
+    const c = C.capitulos[n];
+    openModal(gameHead(k, c.cap.toUpperCase()) + `<div class="prog"><i style="width:${n/C.capitulos.length*100}%"></i></div>
+    <p>${c.txt}</p><p><b>${c.q}</b></p>
+    <div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div>
+    <div class="row"><button class="btn" id="hint">Pista</button><span class="mut">Capítulo ${n+1} de ${C.capitulos.length}</span></div><div id="fb"></div>`);
+    $('#hint').onclick = () => { $('#fb').innerHTML = `<div class="fb">💡 ${c.pista}</div>`; };
+    $$('.opt', MC).forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = i === c.a;
+      answer(ok);
+      if (!ok) { err++; errores.push(c.cap); }
+      $$('.opt', MC).forEach(x => { x.disabled = true; if (+x.dataset.i === c.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('ko');
+      $('#fb').innerHTML = `<div class="fb ${ok?'g':'b'}"><b>${ok?'Correcto.':'En la historia pasa esto:'}</b> ${c.opts[i][1]}</div>
+      <div class="row"><span></span><button class="btn pri" id="nx">${n < C.capitulos.length-1 ? 'Siguiente capítulo' : 'Ver informe'}</button></div>`;
+      $('#nx').onclick = () => { n++; draw(); };
+    });
+  };
+  draw();
+}
+Object.keys(CASES).forEach(k => GAME[k] = () => runCase(k));
 
 /* ================= Operación relámpago ================= */
 GAME.blitz = () => {
